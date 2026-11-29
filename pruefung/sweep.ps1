@@ -91,7 +91,7 @@ if (-not $patterns.Count) {
 # term and therefore lives with the terms, in the private list.
 
 # This list is an allowlist, and an allowlist is a promise that nothing lands
-# outside it. The code snapshot did exactly that: 966 files moved into this
+# outside it. The code snapshot did exactly that: the whole extract moved into this
 # repository on 27.07.2026 and the gate reported "clean" over 54 files without
 # ever opening one of them. A disclosure gate that does not see what is being
 # published is worse than none, because it signs off on it.
@@ -102,7 +102,7 @@ if (-not $patterns.Count) {
 # anything. Same reasoning as the copied system map above, applied to the folder
 # it came from. Decided by David, 27.07.2026.
 #
-# 06.08.2026: the folder was cut back from 966 files to 38 documents, and the
+# 06.08.2026: the folder was cut back from the code extract to a set of documents, and the
 # reading fell to 75 hits over 15 files. Two sentences that used to stand here
 # had to go with it, because they stopped being true: the folder is no longer a
 # code snapshot, and it is no longer byte-identical to its source. The index

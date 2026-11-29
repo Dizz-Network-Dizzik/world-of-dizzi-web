@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off, 09.09.2026 (WA 172): admit the vocabulary of /deckel/ and /deckel/kinder/.
+"""One-off, 09.09.2026: admit the vocabulary of /deckel/ and /deckel/kinder/.
 
 The language gate is a whitelist. Two new German pages bring roughly 330 ordinary
 German words the site had never used before - "Antwort", "Kinder", "Mama", "Rad",

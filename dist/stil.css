@@ -248,20 +248,9 @@ section+section,section+.band,.band+section,.band+.band{border-top:1px solid var
 
 /* --- number tiles -------------------------------------------------------- */
 
-.zahlen{display:grid;gap:14px;
-  grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));
-  list-style:none;margin:0;padding:0}
-.zahl{padding:20px 18px;border:1px solid var(--line);border-radius:var(--rad);
-  background:var(--flaeche);box-shadow:var(--schatten);margin:0;
-  transition:border-color var(--ueb),box-shadow var(--ueb)}
-.zahl:hover{border-color:var(--line2);box-shadow:var(--schatten-h)}
 /* Figures are set in a face with proportional digits by default, so a column
    of them staggers. Tabular numerals line the digits up under each other -
    the one typographic setting a page of measurements cannot do without. */
-.zahl b{display:block;font-family:var(--display);font-weight:800;
-  font-size:clamp(28px,4vw,36px);line-height:1.05;color:var(--tx);
-  font-variant-numeric:tabular-nums;letter-spacing:-.02em}
-.zahl span{display:block;margin-top:7px;font-size:13.5px;color:var(--tx2)}
 
 /* --- cards / bento ------------------------------------------------------- */
 
@@ -395,16 +384,6 @@ section+section,section+.band,.band+section,.band+.band{border-top:1px solid var
    every one of them - a page of figures that printed as six closed headings
    would be hiding exactly what it exists to show. */
 
-.messung{display:grid;gap:14px;list-style:none;margin:0;padding:0}
-.mess{margin:0;padding:20px 18px;border:1px solid var(--line);
-  border-radius:var(--rad);background:var(--flaeche);box-shadow:var(--schatten);
-  transition:border-color var(--ueb),box-shadow var(--ueb)}
-.mess:hover{border-color:var(--line2);box-shadow:var(--schatten-h)}
-.mess-kopf{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0}
-.mess-wert{font-family:var(--display);font-weight:800;line-height:1.1;color:var(--tx);
-  font-size:clamp(26px,3.6vw,32px);font-variant-numeric:tabular-nums;
-  letter-spacing:-.02em}
-.mess-was{color:var(--tx2);font-size:15px}
 
 .methode{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}
 .methode>summary{display:flex;align-items:center;gap:10px;min-height:24px;
@@ -468,15 +447,15 @@ address{font-style:normal;line-height:1.75}
 .liste li{position:relative;padding-left:19px;color:var(--tx2)}
 .liste li::before{content:"";position:absolute;left:2px;top:.65em;width:6px;height:1px;
   background:var(--cy)}
-/* Ten sections built from one template read as one section printed ten times -
+/* Sections built from one template read as one section printed again and again -
    the flattest stretch of the whole site. Each of them already carries its
    application's accent, because the tiles above need it, so the header borrows
-   what is already there: a short bar in front of the name and the port chip
+   what is already there: a short bar in front of the name and the chip
    outlined in the same colour, over a corner of tinted air. No markup changes,
-   and the ten stop looking like one.
+   and they stop looking like one.
    The accent stays out of the TEXT on purpose. A bar and a border are non-text
-   indicators and clear 3:1 against the page, which kontrast.py proves for all
-   nine accents; several of them would not clear the 4.5:1 that 11.5px chip text
+   indicators and clear 3:1 against the page, which kontrast.py proves for every
+   accent; several of them would not clear the 4.5:1 that 11.5px chip text
    needs, and no gate here measures a colour that is only set on a class. */
 .app-abschnitt{position:relative;scroll-margin-top:24px;padding-block:var(--spur)}
 .app-abschnitt+.app-abschnitt{border-top:1px solid var(--line)}
@@ -528,6 +507,19 @@ address{font-style:normal;line-height:1.75}
 /* Display type set this large needs its tracking pulled in; the value the rest
    of the headings use is measured for 26-34px, not for 52px. */
 .hero h1{max-width:16ch;letter-spacing:-.024em}
+/* The lead line of the start and services pages: two short sentences with a
+   fixed break between them. "KI-Agenten" / "AI agents" never splits - the
+   display face has no non-breaking hyphen, so a span holds the pair - and
+   from 1024px on the first sentence keeps its line. It measures 13.4em in the
+   display face, more than the 16ch above allows; 15em leaves it room. Each
+   sentence is its own block, because a balanced wrap does not reach across a
+   forced break; the last two words of the second sentence are held together,
+   so it never ends on one word alone even where balancing is not supported. */
+.hero h1.hauptzeile{max-width:15em}
+.hauptzeile .satz1,.hauptzeile .satz2{display:block}
+.hauptzeile .satz2{text-wrap:balance}
+.ganz{white-space:nowrap}
+@media (min-width:1024px){.hauptzeile .satz1{white-space:nowrap}}
 .hero .lede{margin-top:20px}
 /* The eyebrow in a hero sits under the gradient bar, which already says the
    same thing louder. It keeps its colour and drops its own rule. */
@@ -632,7 +624,7 @@ address{font-style:normal;line-height:1.75}
 /* ==========================================================================
    THE VISUAL TURN (07.08.2026) - everything the two start pages needed to
    stop being columns of prose. One block on purpose: it was written while
-   another lane was rewriting /apps/ and /numbers/ in a second working tree,
+   another pass was rewriting /apps/ in a second working tree,
    and a change that sits in one place is a change that merges in one place.
    Nothing above this line was touched.
 
@@ -643,11 +635,11 @@ address{font-style:normal;line-height:1.75}
    ========================================================================== */
 
 /* --- tables --------------------------------------------------------------
-   Which figure can still be checked, and what each of the ten applications
+   Which figure can still be checked, and what each of the applications
    does, are comparisons. Written as sentences they make the reader hold the
    columns in their own head; a real <table> with real <th scope> hands that
    work to the browser and to the screen reader instead. The rows carry the
-   same nine accents the tiles carried, so the colour system survives the
+   same accents the tiles carried, so the colour system survives the
    change of element.
    The frame scrolls, never the page: two columns wrap down to 320px on their
    own, and the overflow rule is the net under the table that will not. */
@@ -667,7 +659,7 @@ address{font-style:normal;line-height:1.75}
 .tafel tbody th{position:relative;padding-left:19px;font-family:var(--display);
   font-weight:700;font-size:14.5px;color:var(--tx)}
 /* The accent is a bar, never the text. A bar is a non-text indicator and
-   clears the 3:1 that applies to it; several of the nine accents would not
+   clears the 3:1 that applies to it; several of the accents would not
    clear the 4.5:1 that text needs. Same decision, same reason, as the
    application sections on /apps/. */
 .tafel tbody th::before{content:"";position:absolute;left:2px;top:14px;bottom:14px;
@@ -803,7 +795,7 @@ address{font-style:normal;line-height:1.75}
    * Entscheidung und keine Nachlaessigkeit. Ein Daumen ist trotzdem keine Maus:
    * auf einem Beruehrungsschirm gehen die freistehenden Links und die Bedien-
    * elemente auf 44 px. Gemessen bei 320 px, vor dieser Regel: Fuss-Navigation
-   * 34,4 px, Quell-Links 26,4 px, die Methoden-Klappen auf /numbers/ 24,0 px.
+   * 34,4 px, Quell-Links 26,4 px, die Methoden-Klappen 24,0 px.
    * Die Menue-Eintraege standen schon auf 44 px.
    *
    * BEWUSST NICHT angehoben: a.beleg, der Quell-Pfeil mitten im Satz. 2.5.8 nimmt
@@ -833,10 +825,10 @@ address{font-style:normal;line-height:1.75}
 }
 
 /* ==========================================================================
-   apps+numbers visual pass
+   applications visual pass
    --------------------------------------------------------------------------
-   One appended block, nothing above it rewritten. It carries what /apps/ and
-   /numbers/ needed in order to stop being two walls of prose: a table, ten
+   One appended block, nothing above it rewritten. It carries what /apps/
+   needed in order to stop being a wall of prose: a table,
    drawn marks, and two sets of bars. Everything here obeys the three rules the
    rest of the sheet already obeys - no script, no external request, and no
    inline style attribute, because `style-src 'self'` governs those too and a
@@ -849,7 +841,7 @@ address{font-style:normal;line-height:1.75}
    ========================================================================== */
 
 /* --- the application table (/apps/) --------------------------------------
-   A table, because the ten really are one kind of thing measured four ways,
+   A table, because the applications really are one kind of thing measured four ways,
    and a reader comparing two of them should not have to scroll past four
    paragraphs to do it. The container scrolls, never the page: at 360px the
    four columns do not fit, and a document that scrolls sideways as a whole is
@@ -874,18 +866,16 @@ address{font-style:normal;line-height:1.75}
   vertical-align:middle;color:var(--tx2);font-weight:400}
 .tafel tbody tr:first-child th,.tafel tbody tr:first-child td{border-top:0}
 /* The accent of the row is the same --akz the section below it carries, so the
-   table and the ten sections read as one colour system rather than two. */
+   table and the sections read as one colour system rather than two. */
 .tafel tbody tr{transition:background var(--ueb)}
 .tafel tbody tr:hover{background:var(--panel2)}
 .tafel tbody th{color:var(--tx);white-space:nowrap}
 .tafel tbody th a{color:var(--tx);text-decoration:none;
   font-family:var(--display);font-weight:700;font-size:14px}
 .tafel tbody th a:hover{color:var(--akz,var(--cy));text-decoration:underline}
-.tafel .zahl-z{font-family:var(--mono);font-size:12.5px;white-space:nowrap;
-  font-variant-numeric:tabular-nums;color:var(--akz,var(--cy))}
 .tafel code{color:var(--tx2)}
 
-/* The ten marks. Drawn here, abstract on purpose: they stand for a shape of
+/* The marks. Drawn here, abstract on purpose: they stand for a shape of
    work, never for anything inside the machine. They carry no information the
    row does not already carry in words, which is why they are aria-hidden -
    a screen reader that reads "Dizz Money" twice is worse served than one that
@@ -893,107 +883,36 @@ address{font-style:normal;line-height:1.75}
    the same token as the section it links to. */
 .vig{display:inline-block;vertical-align:-6px;width:26px;height:26px;
   margin-right:10px;color:var(--akz,var(--cy));opacity:.9}
-/* Stroke, width and joins live here rather than on every shape: ten marks with
+/* Stroke, width and joins live here rather than on every shape: marks with
    the same four presentation attributes repeated is a kilobyte of markup that
-   says one thing, and one thing said once is easier to change than ten. */
+   says one thing, and one thing said once is easier to change than many. */
 .vig :is(path,circle,rect){fill:none;stroke:currentColor;stroke-width:1.6;
   stroke-linecap:round;stroke-linejoin:round}
 
-/* --- the figure tiles (/numbers/) ----------------------------------------
-   Six figures, two per row where there is room. Each tile leads with the
-   numeral, because that is what the page is about; the method stays folded
-   underneath it and prints unfolded like every other <details> here.       */
 
-.messung.tafeln{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
-  align-items:start}
-.messung.tafeln .mess-kopf{display:block}
-.messung.tafeln .mess-wert{display:block;font-size:clamp(38px,6vw,54px);
-  color:var(--akz,var(--tx))}
-.messung.tafeln .mess-was{display:block;margin-top:6px;line-height:1.45}
-.mess-stand{margin:12px 0 0}
-/* Two states, and they are the page's own words: a figure a reader can go and
-   count, and a figure that describes something withdrawn or private. The
-   colours sit on the border and the text stays --tx2, so nothing here depends
-   on a hue to be read. */
-.chip.gut{border-color:rgba(54,211,153,.5)}
-.chip.alt{border-color:rgba(242,100,90,.55)}
-
-/* --- bars ----------------------------------------------------------------
-   Both sets below are drawn to scale from figures the pages state in words,
-   and the words stay next to them. The arithmetic, written out so nobody has
-   to trust it:
-       966 -> 100%    38 -> 3.93%             (the folder before and after)
-       579/2667 = 21.71%   46/2667 = 1.72%
-       3/2667 = 0.11%      2039/2667 = 76.45%  (sum 2667, the stated total)
-   Two of those are smaller than a hairline at any sensible width, so the bars
-   carry a min-width of 3px. That makes 3 visible; it does not make it look
-   bigger than 46, because the number stands beside it and the number is the
-   claim. A bar nobody can see would round a real value to nothing, which is
-   the one thing a page about honest figures must not do.                   */
-
-/* Every bar spans the full width of its own row, so all of them resolve their
-   percentage against the same track. That is not a layout preference: the first
-   version put the number and the bar side by side, and because "2,039" is a
-   wider label than "3", the track behind the longest bar was the narrowest one.
-   Measured, the 579 bar came out 0.7% too long against the 2,039 bar. A picture
-   of a ratio that is off by a measurable amount is a wrong number drawn large,
-   and this page of all pages cannot carry one. */
-
-.vergleich{margin:16px 0 0;padding:0}
-.vgl-z{display:grid;grid-template-columns:1fr;gap:5px;margin:0 0 9px;
-  font-family:var(--mono);font-size:12.5px;color:var(--tx2);
-  font-variant-numeric:tabular-nums}
-.vgl-b{height:9px;min-width:3px;border-radius:999px;
-  background:var(--akz,var(--cy));opacity:.75}
-.vergleich figcaption{font-size:13px;line-height:1.6;color:var(--tx2)}
-.q-966{width:100%}
-.q-038{width:3.93%}
-
-.anteil{list-style:none;margin:0;padding:0;display:grid;gap:16px}
-.anteil li{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;margin:0;
-  align-items:baseline}
-.an-k{grid-column:1;grid-row:1;font-family:var(--display);font-weight:800;
-  font-size:20px;color:var(--akz,var(--tx));font-variant-numeric:tabular-nums}
-.an-w{grid-column:2;grid-row:1;font-size:14.5px;line-height:1.6;color:var(--tx2)}
-.an-b{grid-column:1/-1;grid-row:2;height:11px;min-width:3px;border-radius:999px;
-  background:var(--akz,var(--cy));opacity:.75}
-.q-579{width:21.71%}
-.q-046{width:1.72%}
-.q-003{width:.11%}
-.q-2039{width:76.45%}
-
-@media (max-width:560px){
-  .anteil li{grid-template-columns:1fr}
-  .an-k{grid-column:1;grid-row:1}
-  .an-w{grid-column:1;grid-row:2}
-  .an-b{grid-column:1;grid-row:3}
-  .messung.tafeln{grid-template-columns:1fr}
-}
 
 /* On paper a background is usually dropped, and a proportion drawn as a
    background would print as four empty lines. The figures survive either way -
    they are words on the same line - but the picture may as well survive too. */
 @media print{
-  .an-b,.vgl-b{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-  .tafel-buehne{overflow-x:visible}
+    .tafel-buehne{overflow-x:visible}
 }
 
 /* ==========================================================================
    THE MOBILE PASS (07.08.2026) - the same components, on the screen most
    people arrive on. The block above was drawn at desk width. One block again,
-   for its reason - another lane is rewriting /apps/ and /numbers/ next door.
+   for its reason - another pass was rewriting /apps/ next door.
    Nothing above this line was touched, and every rule below is scoped to a
    width or to a pointer, so the desktop is never handed one of them.
 
    Measured at 360x640 against the built site, before any of it:
      - the diagram is pinned at 520px inside a 328px column, so 192 pixels of
-       it - three of the nine services - sat behind a swipe nothing announces
-     - the ten applications stood in a 168/158 split, and 158 pixels is 21
+       it - three of the services - sat behind a swipe nothing announces
+     - the applications stood in a 168/158 split, and 158 pixels is 21
        characters, so every description of them broke over five lines
      - the link on an application name was an 85x19 touch target, here, where
        a free-standing link on a touch screen is 44
-     - body text was 15px, and the four headline figures spent 483 pixels of
-       column saying four numbers
+     - body text was 15px
    Afterwards: the start page is 8,100 pixels tall instead of 7,762, the
    German one 10,851 instead of 10,683. Longer, and every line full width. At
    769px and above both measure what they measured before this block existed.
@@ -1005,18 +924,18 @@ address{font-style:normal;line-height:1.75}
    meet at 565.2. Hence 565, and the property it buys is exact - at no width
    does that stage have anything left to scroll to.
 
-   The picture asserts one core, nine services on one ring around it, and a
+   The picture asserts one core, the services on one ring around it, and a
    line from each to the core and to no other. The labels carry none of that:
-   the names and ports stand in the table directly below, where they reflow,
+   the names stand in the table directly below, where they reflow,
    and in the <desc> a screen reader is given. So on a phone the labels go and
    the drawing takes the column - text that must stay legible lives in HTML,
    a picture with no text in it lives in an SVG.
 
    The rest is a window on the drawing, not a scale of it: laid out 145.45%
    wide (640 over 440) and pulled left by 100 of those 440 units, framing
-   viewBox x 100..540, y 42..330. That is the nine nodes - they sit on an
+   viewBox x 100..540, y 42..330. That is the nodes - they sit on an
    ellipse of 404 by 240, not on the faint circle at r=120, which only the top
-   one touches. `aspect-ratio` states the window, so the numbers can be read
+   one touches. `aspect-ratio` states the window, so the values can be read
    against each other rather than trusted.
 
    The core keeps its label, and it is the one size in this file that is not a
@@ -1044,27 +963,19 @@ address{font-style:normal;line-height:1.75}
   .figur .buehne .ring-halo{animation:none}
 }
 
-/* --- type, and the four figures ------------------------------------------
+/* --- type ---------------------------------------------------------------
    15px reads at arm's length on a desk and squints in a hand, so the body
    goes to a full rem and the four things carrying sentences follow. Chips,
    labels and the status strip stay, for the reason at the top of this file:
-   they are shape, not text.
-   The figure tiles turn on their side. Stacked, the four headline numbers
-   needed 483 pixels of a 640-pixel screen; laid across they need 390 and
-   arrive together, which is why four numbers are set beside each other at
-   all. Not a word changes. */
+   they are shape, not text. Not a word changes. */
 
 @media (max-width:560px){
   body{font-size:1rem}
   .tafel{font-size:15.5px}
   .tafel caption,.figur figcaption{font-size:14px}
-  .zahl span{font-size:14.5px}
-  .fluss .fl-b{font-size:15px}
+    .fluss .fl-b{font-size:15px}
   .notiz{font-size:13.5px}
-  .zahl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;
-    align-items:center;padding:16px}
-  .zahl span{margin-top:0}
-}
+    }
 
 /* --- the two tables, as a stack ------------------------------------------
    A two-column comparison stops being one when a column is 21 characters
@@ -1101,7 +1012,7 @@ address{font-style:normal;line-height:1.75}
 }
 
 /* --- touch ---------------------------------------------------------------
-   The ten application names became links in the pass above and arrived as
+   The application names became links in the pass above and arrived as
    19-pixel targets. The rule further up - a free-standing link on a touch
    screen is 44, stricter than the 24 WCAG 2.2 asks - lists the ones it
    raised; this is the eleventh, at the width the rest of them use. The proof
@@ -1125,7 +1036,7 @@ address{font-style:normal;line-height:1.75}
    the mobile pass, subpages (07.08.2026)
    --------------------------------------------------------------------------
    One appended block again, and nothing above this line was touched. It carries
-   the seven subpages - /apps/, /numbers/, /method/, /system/, /about/,
+   the subpages - /apps/, /method/, /system/, /about/,
    /vision/, /journey/ and the 404 - on the screen most readers arrive with: a
    two- to four-year-old Android in the middle of the range, 360 to 412 pixels.
    Every figure below was measured in a browser at that width, not estimated.
@@ -1134,16 +1045,16 @@ address{font-style:normal;line-height:1.75}
 
    Three things this pass deliberately did NOT do, because a pass that only
    lists its wins is a marketing document:
-     - `content-visibility:auto` on the ten sections of /apps/. It would save
-       layout work on a slow phone, and the page's whole navigation is ten
+     - `content-visibility:auto` on the sections of /apps/. It would save
+       layout work on a slow phone, and the page's whole navigation is
        in-page anchors into exactly those sections. A speed-up that risks the
        one interaction a page exists for is not a speed-up.
      - the shared rail. `.bahn` and `.strahl` carry /method/ and /journey/ and
-       also the two start pages, which another lane was rewriting for phones at
+       also the two start pages, which another pass was rewriting for phones at
        the same time. Measured at 360: the rail sits at x=23..25 and the station
        dot at x=18..30, so it already runs through the middle of every dot.
-       Nothing to fix - and a second lane's rule over one construct is how two
-       green lanes merge into one broken one.
+       Nothing to fix - and a second pass's rule over one construct is how two
+       green passes merge into one broken one.
      - the comment colour in the contract listing on /system/. `--tx3` on
        `--bg2` is about 4.2:1, and those comments are text that carries meaning
        rather than decoration, so they are short of the 4.5:1 that applies to
@@ -1160,30 +1071,29 @@ address{font-style:normal;line-height:1.75}
    560px catches it today - which is the exact shape of a check that passes
    because something else happened to be in the way. Guarded at the source now.
    Above 300px of content the two are identical, so no wide screen moves.      */
-.messung.tafeln{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}
 
-/* --- the application table becomes ten cards ------------------------------
-   /apps/ opens with a table of ten rows and four columns: name, what it does,
-   port, tests. It carries `min-width:560px` and its frame scrolls - the right
+/* --- the application table becomes cards ------------------------------
+   /apps/ opens with a table of rows and columns: the name and what it was
+   built for. It carries `min-width:560px` and its frame scrolls - the right
    net under a wide table, the wrong resting state for a phone. Measured at 360:
-   the frame is 326px and the table 560, so a reader arrives looking at two of
-   the four columns with nothing on the screen saying the other two exist. A
+   the frame is 326px and the table 560, so a reader arrives looking at part of
+   the table with nothing on the screen saying the rest exists. A
    table you have to guess at is worse than no table.
 
    The crossover is arithmetic, not a guess. The wrap pads clamp(16px,4vw,32px)
    on each side and the 4vw term wins between 400 and 800 pixels, so content is
    0.92 of the viewport; 0.92V >= 562 gives V >= 611. Hence 610px, and not one
-   of the round numbers already in this file.
+   of the round values already in this file.
 
    Below it every row becomes a card, and what lets this table survive losing
-   its grid is that every cell says what it is on its own: ":8200" reads as a
-   port, "344 tests" reads as tests, and the sentence between them is a
+   its grid is that every cell says what it is on its own: a name reads as a
+   name, and the sentence between them is a
    sentence. So the column heads are not restated per card - `display:none`
    takes them out of the accessibility tree along with the table semantics that
-   changing `display` ends anyway. A screen reader gets ten clean blocks in
+   changing `display` ends anyway. A screen reader gets clean blocks in
    reading order instead of a table to walk cell by cell on a phone.
    Scoped to `.tafel-buehne`: the start pages build their tables in
-   `.tafel-rahmen` and belong to another lane.                                */
+   `.tafel-rahmen` and belong to another pass.                                */
 
 @media (max-width:610px){
   /* the frame stops being a frame - a card inside a bordered box is two boxes */
@@ -1207,7 +1117,7 @@ address{font-style:normal;line-height:1.75}
     min-height:44px;font-size:16px}
   .tafel-buehne>.tafel tbody td:first-of-type{color:var(--tx2);font-size:15px;
     line-height:1.5}
-  /* port and test count close the card on one line, in the order they had */
+  /* the last cells close the card on one line, in the order they had */
   .tafel-buehne>.tafel tbody td:nth-of-type(2),
   .tafel-buehne>.tafel tbody td:nth-of-type(3){display:inline-block;
     margin-top:9px}
@@ -1240,10 +1150,10 @@ address{font-style:normal;line-height:1.75}
 
 @media (max-width:768px){
   body{font-size:1rem}
-  .methode-inhalt,.dach.klein,.sch-b,.sch-g,.an-w,.st-b,.mess-was{font-size:15px}
+  .methode-inhalt,.dach.klein,.sch-b,.sch-g,.st-b{font-size:15px}
   /* Short titles in the display face wrap like headings and were never told
      so - the headings at the top take `text-wrap:balance` and these do not. At
-     360px "Website & first product editions" put "editions" on a line alone.
+     360px a stage title put its last word on a line alone.
      A hint like the one above it: a browser that does not know it wraps as
      before, so nothing depends on it. */
   .st-t,.sch-t{text-wrap:balance}
@@ -1280,8 +1190,7 @@ address{font-style:normal;line-height:1.75}
 
 @media (hover:none){
   .tafel-buehne>.tafel tbody tr:hover{background:none}
-  .mess:hover{border-color:var(--line);box-shadow:var(--schatten)}
-}
+  }
 
 /* ==========================================================================
    LAYER 3 - the grove: the organic front layer
@@ -1466,8 +1375,7 @@ address{font-style:normal;line-height:1.75}
 /* ==========================================================================
    LAYER 4 - phone polish: warmth and feedback where a thumb does the reading
    ==========================================================================
-   Findings of the three phone review lanes (M2 charm, M3 technique, M4
-   reading flow), applied in one pass. Everything here is narrow-screen or
+   Findings of the phone review, applied in one pass. Everything here is narrow-screen or
    touch scoped; the desktop reads exactly as before.                        */
 
 /* Every anchor target keeps a breath of air above it when jumped to - nine
@@ -1480,7 +1388,7 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent}
 @media (hover:none){
   .knopf:active{transform:scale(.97)}
   .nav a:active,.fuss nav a:active,.methode>summary:active{background:var(--panel2)}
-  .karte:active,.mess:active{translate:0 1px}
+  .karte:active{translate:0 1px}
 }
 
 /* The seam: subpages open with a small hero and used to fall straight into
@@ -1592,9 +1500,9 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent}
   color:var(--tx);text-align:center;line-height:1.5}
 
 
-/* ---- WL (WA 213, 10.10.2026): Startseite — Band-Würfel, Wege-Karten; Klassen wl- ---- */
+/* ---- (10.10.2026): Startseite — Band-Würfel, Wege-Karten; Klassen wl- ---- */
 /* ==========================================================================
-   Lane WL (10.10.2026) - the start page, shorter: a cube that turns and three
+   10.10.2026 - the start page, shorter: a cube that turns and three
    ways in. A proposal to append to statisch/stil.css; nothing above this
    block is changed, every class here starts with wl-.
 
@@ -1694,11 +1602,11 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent}
   .wl-koerper,.wl-wuerfel{animation:none!important}
 }
 
-/* ---- WL2 (WA 213, 10.10.2026): Startseite zweite Runde - Handy kompakt, Tisch reicher; Klassen wl- ---- */
+/* ---- (10.10.2026): Startseite zweite Runde - Handy kompakt, Tisch reicher; Klassen wl- ---- */
 /* ==========================================================================
-   Lane WL2 (10.10.2026) - the start page, second pass: small on a phone,
+   10.10.2026 - the start page, second pass: small on a phone,
    a little richer on a desk. A proposal to append to statisch/stil.css after
-   the WL block; nothing above it is changed, every selector here carries a
+   the block above; nothing above it is changed, every selector here carries a
    wl- class. The two start pages carry .wl-start on the hero and .wl-welle on
    the water band, so every rule that reaches into the grove or the band is
    held to those two pages by construction.
@@ -1707,7 +1615,7 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent}
    inline style. Text keeps --tx, --tx2 and --cy, the colours kontrast.py
    measures; an application's accent lives on an edge and a dot, never under
    or in text. Every animation sits inside prefers-reduced-motion:
-   no-preference (the WL block already holds the cube's).
+   no-preference (the block above already holds the cube's).
    ========================================================================== */
 
 /* --- every word on the start page at 15 pixels or more --------------------
@@ -1717,7 +1625,7 @@ a,button,summary,label{-webkit-tap-highlight-color:transparent}
 .wl-start .knopf{font-size:15px}
 .wl-start .band-spiel .bs-vor{font-size:15px;letter-spacing:.06em}
 
-/* --- the row of ten: one tile per application, in its accent ------------- */
+/* --- the row of tiles: one tile per application, in its accent ------------- */
 h2.wl-zeile-t{margin:40px 0 14px;font-size:clamp(17px,1.8vw,20px);
   letter-spacing:.02em;color:var(--tx)}
 .wl-apps{display:grid;gap:10px;margin:0;padding:0;list-style:none;
@@ -1741,19 +1649,9 @@ h2.wl-zeile-t{margin:40px 0 14px;font-size:clamp(17px,1.8vw,20px);
 .wl-app-p{font-family:var(--mono);font-size:15px;line-height:1.3;color:var(--tx2);
   font-variant-numeric:tabular-nums}
 
-/* --- three figures, each one link away from its method on /numbers/ ------ */
-.wl-zahlen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;
-  margin:0;padding:0;list-style:none}
-.wl-zahlen li{margin:0;min-width:0}
-.wl-zahl{display:flex;flex-direction:column;gap:6px;height:100%;padding:14px 4px 4px;
-  border-top:1px solid var(--line2);color:var(--tx);text-decoration:none}
-.wl-zahl b{font-family:var(--display);font-weight:800;line-height:1.05;
-  font-size:clamp(28px,3.4vw,40px);letter-spacing:-.02em;color:var(--tx);
-  font-variant-numeric:tabular-nums}
-.wl-zahl span{font-size:15px;line-height:1.4;color:var(--tx2);transition:color var(--ueb)}
-.wl-zahl:hover span,.wl-zahl:focus-visible span{color:var(--tx)}
+/* --- three figures, each one link away from its method ------ */
 
-/* --- a desk: the cube a little larger, the ten in two rows of five -------- */
+/* --- a desk: the cube a little larger, the tiles in two rows of five -------- */
 @media (min-width:900px){
   .band-spiel>.wl-wuerfel{--wl-k:110px;margin:20px 24px 20px 16px}
   .wl-apps{grid-template-columns:repeat(5,minmax(0,1fr))}
@@ -1764,8 +1662,9 @@ h2.wl-zeile-t{margin:40px 0 14px;font-size:clamp(17px,1.8vw,20px);
    Measured at 375 x 812 before this block: the hero alone ran to 779 pixels,
    three quarters of it bowl, fronds and a three-line headline, and the three
    ways took 785 pixels more. Here the grove keeps only the small balance mark,
-   the band tightens round its 42-pixel cube, the headline sets in two lines,
-   the water halves and each way becomes one row: icon, words, arrow.       */
+   the band tightens round its 42-pixel cube, the headline keeps the size and
+   spacing of the subpage headlines, the water halves and each way becomes one
+   row: icon, words, arrow.                                                 */
 @media (max-width:560px){
   .wl-start{padding-block:22px 30px}
   .wl-start .strich{margin-bottom:12px}
@@ -1779,8 +1678,7 @@ h2.wl-zeile-t{margin:40px 0 14px;font-size:clamp(17px,1.8vw,20px);
   .wl-start .band-spiel>.wl-wuerfel{margin:8px 9px}
   .wl-start .band-spiel>p{font-size:15px;line-height:1.5}
   .wl-start .band-spiel .knoepfe{margin-top:12px;gap:10px}
-  .wl-start h1{margin-top:22px;max-width:none;font-size:clamp(19px,5.2vw,28px);
-    letter-spacing:-.02em}
+  .wl-start h1{margin-top:22px;max-width:none}
   .wl-start .lede{margin:10px 0 0;font-size:16px;line-height:1.5}
   .wl-start .wrap>.knoepfe{margin-top:14px}
   .wl-welle{height:22px;margin-top:-4px}
@@ -1804,15 +1702,12 @@ h2.wl-zeile-t{margin:40px 0 14px;font-size:clamp(17px,1.8vw,20px);
     clip-path:inset(50%);white-space:nowrap}
 
   h2.wl-zeile-t{margin:26px 0 10px;font-size:17px}
-  /* the ten scroll sideways inside their own row; the page itself does not */
+  /* the tiles scroll sideways inside their own row; the page itself does not */
   .wl-apps{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px}
   .wl-apps li{flex:none}
   .wl-app{min-height:44px;padding:9px 12px 9px 24px;gap:8px;flex-wrap:nowrap}
   .wl-app::before{left:10px}
-  .wl-zahlen{grid-template-columns:minmax(0,1fr);gap:0}
-  .wl-zahl{flex-direction:row;align-items:baseline;gap:12px;padding:8px 2px}
-  .wl-zahl b{flex:none;min-width:64px;font-size:24px}
-}
+      }
 
 /* stillness under reduced motion: a tile does not rise */
 @media (prefers-reduced-motion:reduce){

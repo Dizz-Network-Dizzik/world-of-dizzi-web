@@ -1,0 +1,7 @@
+# Exceptions to the watch list in proofread.py. One line per exception, four fields
+# separated by tabs: page, the exact passage (it must contain the hit), date, reason.
+# An exception holds only for this wording on this page; change the sentence and it no
+# longer applies. Entered 29.11.2026.
+dist/apps/index.html	mistakes a socket for a feature	2026-11-29	"stake" sits inside the word "mistakes" - it is about confusing a socket with a feature, not about money.
+dist/index.html	lessons from mistakes	2026-11-29	"stake" sits inside the word "mistakes" - lessons learned from errors, not a share in a company.
+dist/system/index.html	The HTTP surface returns names, never values	2026-11-29	"returns" is the verb of an interface handing back data, not a financial return.

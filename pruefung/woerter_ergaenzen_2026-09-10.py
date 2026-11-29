@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-off, 10.09.2026 (WA 173): admit the vocabulary of /dank/ and the README's Thanks section.
+"""One-off, 10.09.2026: admit the vocabulary of /dank/ and the README's Thanks section.
 
 Same ritual as the day before (woerter_ergaenzen_2026-09-09.py): the gate names what it does
 not know, a person reads every word, and this script appends exactly that list under a dated

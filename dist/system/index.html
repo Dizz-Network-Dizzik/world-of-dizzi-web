@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Architecture &amp; the app contract | the world of dizzi</title>
-  <meta name="description" content="How ten applications behave like one: a headless core on :8200, the App Contract, the shared appkit library and read-only cross-connections.">
+  <meta name="description" content="How applications behave like one: a headless core, the App Contract, the shared appkit library and read-only cross-connections.">
   <link rel="canonical" href="https://worldofdizzi.com/system/">
   <link rel="alternate" hreflang="en" href="https://worldofdizzi.com/system/">
   <link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/system/">
@@ -14,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="the world of dizzi">
   <meta property="og:title" content="Architecture &amp; the app contract | the world of dizzi">
-  <meta property="og:description" content="How ten applications behave like one: a headless core on :8200, the App Contract, the shared appkit library and read-only cross-connections.">
+  <meta property="og:description" content="How applications behave like one: a headless core, the App Contract, the shared appkit library and read-only cross-connections.">
   <meta property="og:url" content="https://worldofdizzi.com/system/">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://worldofdizzi.com/bilder/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="the world of dizzi — dark title card with the numbers 10 applications, 2,600+ commits, ~100,000 lines of Python, 2,667 tests">
+  <meta property="og:image:alt" content="the world of dizzi — dark title card: Dependable AI agents. With rules, checks and memory. AI agents made to measure.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/bilder/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/schrift/chakra-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,20 +39,12 @@
     <label class="menu-knopf" for="menu-schalter">Menu</label>
     <nav class="nav" aria-label="Main">
       <ul>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/method/">How I work</a></li>
+        <li><a href="/proof/">Proof</a></li>
         <li><a href="/dizzcube/">DizzCube</a></li>
-        <li><a href="/system/" aria-current="page">System</a></li>
-        <li><a href="/apps/">Apps</a></li>
-        <li><a href="/method/">Method</a></li>
-        <li><a href="/numbers/">Numbers</a></li>
-        <li><a href="/journey/">Journey</a></li>
-        <li><a href="/vision/">Vision</a></li>
-        <li><a href="/balance/" hreflang="de">Balance (DE)</a></li>
-        <li><a href="/schwelle/" hreflang="de">Threshold (DE)</a></li>
-        <li><a href="/deckel/" hreflang="de">Not Knowing (DE)</a></li>
-        <li><a href="/thanks/">Thanks</a></li>
-        <li><a href="/travel/">Travel</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a class="nav-karte" href="/system-map/">System map</a></li>
+        <li><a href="/stance/">Stance</a></li>
+        <li><a href="/about/">Contact</a></li>
         <li><a class="nav-lang" href="/de/system/" lang="de" hreflang="de">Deutsch</a></li>
       </ul>
     </nav>
@@ -64,12 +56,12 @@
   <div class="wrap">
     <p class="strich" role="presentation"></p>
     <p class="kicker">The system</p>
-    <h1>Ten applications that behave like one</h1>
-    <p class="lede">A headless core on <code>:8200</code>, nine applications around it, and
-      one written contract — machine-checked in the test suite of seven of the ten, on
+    <h1>Applications that behave like one</h1>
+    <p class="lede">A headless core, the applications around it, and
+      one written contract — machine-checked in the test suite of most of them, on
       every run.</p>
     <p class="hinweis mt-m"><b>In short</b><br>
-      One core in the middle, nine apps around it, each with its own port and its own
+      One core in the middle, the apps around it, each with its own port and its own
       data.<br>
       One written contract says how an app plugs in; meet it and the app appears by
       itself.<br>
@@ -90,26 +82,25 @@
         <p class="sch-b">Desktop · Mobile · Browser — no business logic in the shell.</p>
       </div>
       <div class="a-vio sch">
-        <p class="sch-t">Dizzi-Core <span class="chip">:8200</span></p>
+        <p class="sch-t">Dizzi-Core</p>
         <p class="sch-b">AI orchestrator · panel registry · MCP hub · health watch ·
           Dizzi-ID single sign-on. Headless: it orchestrates; it never acts outward
           on its own.</p>
       </div>
       <div class="a-cy sch">
-        <p class="sch-t">Nine applications</p>
+        <p class="sch-t">The applications</p>
         <ul class="sch-g">
-          <li>Money <span class="chip">:8210</span></li>
-          <li>Communication <span class="chip">:8218</span></li>
-          <li>Creating <span class="chip">:8214</span></li>
-          <li>Memory <span class="chip">:8212</span></li>
-          <li>Management <span class="chip">:8213</span></li>
-          <li>News <span class="chip">:8216</span></li>
-          <li>Healthy <span class="chip">:8217</span></li>
-          <li>Admin <span class="chip">:8222</span></li>
-          <li>Trading <span class="chip">:8137</span></li>
+          <li>Money</li>
+          <li>Communication</li>
+          <li>Creating</li>
+          <li>Memory</li>
+          <li>Management</li>
+          <li>News</li>
+          <li>Healthy</li>
+          <li>Admin</li>
         </ul>
         <p class="sch-b">Each a service with its own SQLite database and its own web
-          interface. Each independently runnable. Independently <em>sellable</em> is what
+          interface. Each built to run on its own. Independently <em>separable</em> is what
           the export contract is for — the packaging tooling itself is not built yet.</p>
       </div>
       <div class="a-mag sch">
@@ -125,7 +116,7 @@
   <div class="wrap">
     <p class="kicker">What holds it together</p>
     <h2>Three decisions, everything else follows</h2>
-    <p class="dach">The start page names the three in one line each. This is what each
+    <p class="dach">This is what each
       one actually commits to, including what it costs.</p>
     <div class="karten reveal mt-l">
       <article class="karte">
@@ -137,7 +128,7 @@
       </article>
       <article class="karte">
         <h3>Contract-driven</h3>
-        <p>One written app contract, ten applications built to it. Answer the contract
+        <p>One written app contract, every application built to it. Answer the contract
           and the dashboard picks the app up by itself; the assistant can reach it
           without a new integration, and nobody wires it up by hand.</p>
       </article>
@@ -162,12 +153,12 @@
           reachable for the assistant — nobody wires it up by hand.</p>
         <p class="lang">The contract is not a document that hopes to be followed. It is
           <b>machine-enforced</b>: <code>appkit/conformance.py</code> runs inside the test
-          suite of <b>seven of the ten</b>. Creating’s core is not in this snapshot at
-          all; the core and the trading fleet carry their own test suites instead. The
+          suite of <b>most of the applications</b>. Creating’s core is not in this snapshot at
+          all; the core carries its own test suite instead. The
           specification says so itself — where the prose and the code disagree, the code
           wins.</p>
-        <p class="lang">Measured against the written specification, <b>nine of the ten
-          meet the contract</b>. The core — the hub that collects it — stays outside
+        <p class="lang">Measured against the written specification, <b>every application except the core
+          meets the contract</b>. The core — the hub that collects it — stays outside
           by design, on its own port.</p>
         <ul class="liste">
           <li><code>/api/summary</code> always answers <b>HTTP 200</b>; the state lives
@@ -193,7 +184,7 @@
 <b>POST /api/actions</b>           <span class="co">propose → human approves</span>
 <b>     /mcp</b>                   <span class="co">tool server for the assistant</span></pre>
         <figcaption>The mandatory surface, as specified in
-          <code>docs/16_APP_VERTRAG_SPEC.md</code>.<a class="beleg" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/16_APP_VERTRAG_SPEC.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/16_APP_VERTRAG_SPEC.md</span></a></figcaption>
+          <code>docs/16_APP_VERTRAG_SPEC.md</code>.</figcaption>
       </figure>
     </div>
   </div>
@@ -203,10 +194,10 @@
   <div class="wrap">
     <p class="kicker">The shared floor</p>
     <h2>appkit — changed once, effective everywhere</h2>
-    <p class="dach">One shared library instead of ten copies of the same idea.
+    <p class="dach">One shared library instead of one copy of the same idea per application.
       Authentication, CSP hardening, deletion proofs, security posture, the area
       canon. When the security model improves, it improves in every application that
-      imports the library — nine of the ten today.</p>
+      imports the library — all but one.</p>
     <div class="karten reveal mt-l">
       <article class="karte">
         <h3>Identity in three tiers</h3>
@@ -229,10 +220,7 @@
     </div>
     <p class="dach mt-m">The library itself is <b>not part of the current tree</b>. Until 6 August 2026
       the extract carried its code; the curated set that replaced it carries the
-      contract the library has to satisfy, which is the part that can be argued with:</p>
-    <div class="knoepfe">
-      <a class="knopf" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/16_APP_VERTRAG_SPEC.md" rel="noopener">The contract it implements <span class="pfeil" aria-hidden="true">&#8599;</span></a>
-    </div>
+      contract the library has to satisfy, which is the part that can be argued with.</p>
   </div>
 </section>
 
@@ -255,7 +243,7 @@
           <span class="lk">Cross-connection rule</span>
           <p>“Data stays at its source; the Core only relays read-only; anything with
             outside effect needs an explicit human approval step.”</p>
-          <footer>docs/26 and docs/34 — the hand-over contracts, V1 to V19<a class="beleg" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/26_QUERVERBINDUNGEN.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/26_QUERVERBINDUNGEN.md</span></a></footer>
+          <footer>docs/26 and docs/34 — the hand-over contracts, V1 to V19</footer>
         </blockquote>
       </div>
     </div>
@@ -273,13 +261,12 @@
       <li><b>The browser is outside the trust boundary.</b> A local guard checks the
         Host header against an allowlist and validates the Origin on every writing
         method, which is what stops DNS rebinding and blind cross-site posts.</li>
-      <li><b>Defence in depth against the network.</b> Sensor middleware sits at the
-        outermost layer and sees even rejected requests; a rule engine and a load
-        baseline feed an escalation ladder. Autonomous throttling is allowed;
+      <li><b>Defence in depth against the network.</b> It is built with sensor middleware at the
+        outermost layer, meant to see even rejected requests; a rule engine and a load
+        baseline are built to feed an escalation ladder. Autonomous throttling is allowed;
         lockdown and emergency stop are human actions.</li>
-      <li><b>Real money is a separate class.</b> Paper trading is free; a real
-        transfer requires the highest tier. Since <b>4 August 2026</b> a small part of
-        the fleet trades with my own money, on my own account — behind that gate.</li>
+      <li><b>Real money is a separate class.</b> A real
+        transfer requires the highest tier.</li>
       <li><b>Honest residual risk.</b> The security concept names what is <em>not</em>
         solved and keeps a prioritised hardening backlog. A threat model that only
         lists wins is a marketing document.</li>
@@ -288,9 +275,6 @@
       was in the extract until 6 August 2026 and was taken out on purpose: a document
       that lists what is not yet hardened is a map for whoever is looking for exactly
       that. Saying so is better than quietly dropping the link.</p>
-    <div class="knoepfe">
-      <a class="knopf" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/37_CSP_STRIKT_RECIPE.md" rel="noopener">The strict-CSP recipe <span class="pfeil" aria-hidden="true">&#8599;</span></a>
-    </div>
   </div>
 </section>
 
@@ -298,17 +282,11 @@
   <div class="wrap">
     <div class="hinweis balken">
       <p><b>The system map shows it on one
-        page</b> — the ring around the core, the five layers and the ten
-        applications with their ports. No script and no external
+        page</b> — the ring around the core, the five layers and the
+        applications. No script and no external
         calls.</p>
       <a class="knopf prim" href="/system-map/">Open the system map <span class="pfeil" aria-hidden="true">&#8594;</span></a>
     </div>
-    <p class="dach mt-m">Go deeper in the repository:
-      <a class="zielgross" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/16_APP_VERTRAG_SPEC.md" rel="noopener">docs/16 — the app contract</a><span class="trenn">·</span>
-      <a class="zielgross" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/26_QUERVERBINDUNGEN.md" rel="noopener">docs/26 — cross-connections</a><span class="trenn">·</span>
-      <a class="zielgross" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/37_CSP_STRIKT_RECIPE.md" rel="noopener">docs/37 — the strict-CSP recipe</a><span class="trenn">·</span>
-      <a class="zielgross" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/12_GESAMTVERSTAENDNIS.md" rel="noopener">docs/12 — the whole thing, no prior knowledge</a>
-    </p>
   </div>
 </div>
 </main>
@@ -319,25 +297,23 @@
       <a class="marke" href="/">the world of dizzi</a>
       <nav aria-label="Legal">
         <ul>
-          <li><a href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/tree/main/snapshot" rel="noopener">Documents &#8599;</a></li>
           <li><a href="/system-map/">System map</a></li>
           <li><a class="nav-lang" href="/de/system/" lang="de" hreflang="de">Deutsch</a></li>
           <li><a href="/impressum/" hreflang="de">Impressum (DE)</a></li>
-          <li><a href="/datenschutz/" hreflang="de">Privacy (DE)</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
           <li><a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a></li>
         </ul>
       </nav>
     </div>
     <nav class="fuss-sozial" aria-label="Profiles">
       <ul>
-        <li><a href="https://x.com/DavidKrause188" rel="me noopener">X &#8599;</a></li>
         <li><a href="https://www.instagram.com/dizz_network_dizzik/" rel="me noopener">Instagram &#8599;</a></li>
       </ul>
     </nav>
-    <p class="fuss-status"><a href="/vision/">Independent project — incorporation ahead.</a></p>
+    <p class="fuss-status"><a href="/vision/">Sole proprietorship since October 2026.</a></p>
     <div class="fuss-fein">
       <p>Documents public, code private. All rights reserved.</p>
-      <p>Built with a <a href="/numbers/#baecker">1560-line Python baker</a>. No cookies, no trackers, no external requests.</p>
+      <p>Built with a small Python baker. No cookies, no trackers, no external requests.</p>
     </div>
   </div>
 </footer>

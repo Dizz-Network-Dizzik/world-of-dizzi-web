@@ -31,10 +31,12 @@ Four layers, deliberately independent, because each one covers the others' blind
                 matter which of them is right.
   4. SECURITIES the line Law 12 draws: this site advertises the work, never an
                 investment. Participation terms, promised returns, token offers
-                and "invest now" mechanics are forbidden on every page, and the
-                one sentence the building brief requires verbatim on /vision/
-                has to actually be there. A legal rule that lives only in a
-                human's memory is the exact failure this whole gate answers.
+                and "invest now" mechanics are forbidden on every page. On top,
+                a watch list of fifteen words - a word alarm, not a seal - stops
+                the run where one of them stands in the text it reads of a built
+                page; what it reads and what it misses is spelled out above
+                MELDELISTE. A legal rule that lives only in a human's memory
+                is the exact failure this whole gate answers.
 
 Limits, stated plainly (see also the closing section of README):
   - Rendered text only. HTML collapses whitespace, so a double space in a
@@ -44,7 +46,7 @@ Limits, stated plainly (see also the closing section of README):
     English, decided by the lang attribute in effect at that point in the
     document - so the "Deutsch" in the English page's language switch is
     judged as German, not as a broken English word.
-  - A dictionary finds typos, not lies. Whether "2,623 tests" is true is a
+  - A dictionary finds typos, not lies. Whether "N tests" is true is a
     question for the reading pass and the repository, not for this script.
 
     python pruefung/proofread.py                    the gate: exit 0 clean, 1 findings
@@ -160,7 +162,7 @@ MUSTER: list[tuple[str, str, str]] = [
     ("de", r"‚[^‘‚]*'", "German inner quotation opened with ‚ and closed with a straight apostrophe"),
 
     # -- typography, on the rendered text --------------------------------
-    # ':' before a digit is this site's port notation ("the core on :8200"),
+    # ':' before a digit is this site's port notation ("the core on :NNNN"),
     # not a punctuation slip - it is the one exception worth carving out.
     ("*", r"\s+[,;!?]", "space before punctuation"),
     ("*", r"\s+:(?!\d)", "space before a colon"),
@@ -191,7 +193,7 @@ DOPPELWORT_OK = {"had", "that", "is", "long", "very"}
 
 # A captured number must BEGIN with a digit. Inline elements sit flush against
 # each other in the rendered text, so a tile reading "…full-text search." next
-# to a chip reading "118 tests" arrives as "search.118 tests" - and a pattern
+# to a chip reading "N tests" arrives as "search.N tests" - and a pattern
 # starting [\d.,] happily reads that as 0.118. Anchoring on \d costs nothing
 # and removes a whole class of phantom figures.
 #
@@ -286,8 +288,7 @@ FAKTEN: list[dict] = [
 #
 # The rule was written down once and then lived only in a human's memory. That
 # is the failure mode this whole gate exists against, so it gets a layer: the
-# forbidden shapes are looked for, and the one sentence the brief requires
-# verbatim is checked for presence.
+# forbidden shapes are looked for, and fifteen words are watched for (below).
 
 ANLAGE_MUSTER: list[tuple[str, str]] = [
     (r"\binvest\s+now\b", "an 'invest now' call to action"),
@@ -305,9 +306,90 @@ ANLAGE_MUSTER: list[tuple[str, str]] = [
     (r"\b(?:buy|kaufe[nt]?)\s+(?:shares|anteile)\b", "a share offer"),
 ]
 
-# Section 1.7 requires this sentence, word for word, on /vision/.
-ANLAGE_PFLICHTSATZ = "invitation to talk, not an offer of securities"
-ANLAGE_PFLICHTSEITE = "dist/vision/index.html"
+# The watch list - a word alarm, not a seal (29.11.2026).
+# What it does: on every built page dist/**/*.html except the game under
+# dist/dizzcube/play/ (ziele() skips it), it reads the visible text including
+# <title>, the attributes alt, title and aria-label, the meta fields description,
+# og:title, og:description and og:image:alt, and the JSON-LD keys name,
+# description, jobTitle, headline and about. Each of the fifteen words below
+# found there - in any case, also inside a longer word - stops the run as
+# "anhalten und lesen" (page, line, word), unless a line of
+# meldeliste_ausnahmen.txt names that page and a passage around the hit in the
+# same words and the same case.
+# What it does not: it does not read HTML comments, what stands inside script,
+# style, code, pre, kbd or samp, any other meta field (keywords among them) or
+# attribute, llms.txt, the sitemap or the README. It knows only these fifteen
+# words in plain spelling - no paraphrase, no word broken by a hyphen, a soft
+# hyphen or an invisible character, no look-alike letters from another
+# alphabet, no "seed-round" with a hyphen, nothing in a picture.
+# The exception list itself is not checked. A line only has to have four
+# tab-separated fields, a page of the form dist/....html and a date of the form
+# YYYY-MM-DD or DD.MM.YYYY: a line for a page that does not exist, or with an
+# impossible date, passes unnoticed, and an exception that is only the word
+# itself covers every hit of that word on its page. That is why every exception
+# carries a whole stretch of the sentence - and a human makes sure of that, not
+# this check.
+MELDELISTE: tuple[str, ...] = (
+    # German (8)
+    "investor", "anleger", "geldanlage", "beteiligung", "rendite", "geldgeber",
+    "finanzierungsrunde", "wertpapier",
+    # English (7) - "investor" stands in both lists and is searched once
+    "investor", "investment", "equity", "stake", "funding", "seed round", "returns",
+)
+MELDELISTE_AUSNAHMEN = LISTEN / "meldeliste_ausnahmen.txt"
+
+
+def meldeliste_ausnahmen() -> tuple[list[tuple[str, str]], list[str]]:
+    """(page, passage) pairs and the faults found in the file. One line per
+    exception: page TAB passage TAB date TAB reason; empty lines and lines
+    starting with # are skipped. A line is a fault - reported, never read as
+    empty - only when it lacks four non-empty fields, its page does not start
+    with dist/ and end in .html, or its date does not have the form YYYY-MM-DD
+    or DD.MM.YYYY. Whether the page exists or the date is real is not checked.
+    A missing file means no exceptions."""
+    paare: list[tuple[str, str]] = []
+    fehler: list[str] = []
+    if not MELDELISTE_AUSNAHMEN.exists():
+        return paare, fehler
+    for n, zeile in enumerate(MELDELISTE_AUSNAHMEN.read_text(encoding="utf-8").splitlines(), 1):
+        if not zeile.strip() or zeile.lstrip().startswith("#"):
+            continue
+        teile = [t.strip() for t in zeile.split("\t")]
+        if (len(teile) != 4 or not all(teile) or not teile[0].startswith("dist/")
+                or not teile[0].endswith(".html")
+                or not re.fullmatch(r"\d{4}-\d{2}-\d{2}|\d{2}\.\d{2}\.\d{4}", teile[2])):
+            fehler.append(f"{MELDELISTE_AUSNAHMEN.name}:{n}  securities  broken line - "
+                          "it needs page, passage, date and reason, separated by tabs")
+            continue
+        paare.append((teile[0], teile[1]))
+    return paare, fehler
+
+
+def pruefe_meldeliste(alle: dict[str, list]) -> list[str]:
+    paare, raus = meldeliste_ausnahmen()
+    woerter = sorted(set(MELDELISTE), key=len, reverse=True)
+    wort_rx = re.compile("|".join(re.escape(w).replace(r"\ ", r"\s+") for w in woerter), re.I)
+    for rel, stuecke in sorted(alle.items()):
+        if not (rel.startswith("dist/") and rel.endswith(".html")):
+            continue
+        roh, anfang = "", []
+        for zeile, _, t in stuecke:
+            anfang.append((len(roh), zeile))
+            roh += t
+        frei = []
+        for seite, stelle in paare:
+            if seite != rel:
+                continue
+            st_rx = re.compile(r"\s+".join(re.escape(w) for w in stelle.split()))
+            frei += [(m.start(), m.end()) for m in st_rx.finditer(roh)]
+        for m in wort_rx.finditer(roh):
+            if any(a <= m.start() and m.end() <= e for a, e in frei):
+                continue
+            zeile = max((z for s, z in anfang if s <= m.start()), default=0)
+            umfeld = re.sub(r"\s+", " ", roh[max(0, m.start() - 50): m.end() + 50]).strip()
+            raus.append(f"{rel}:{zeile}  securities  anhalten und lesen: “{m.group(0)}”\n"
+                        f"        ...{umfeld}...")
+    return raus
 
 
 def pruefe_app_zahlen(alle: dict[str, list]) -> list[str]:
@@ -351,11 +433,7 @@ def pruefe_anlage(alle: dict[str, list]) -> list[str]:
             for t in re.finditer(rx, ganz, re.IGNORECASE):
                 raus.append(f"{rel}  securities  {warum}\n"
                             f"        ...{ganz[max(0, t.start() - 45): t.end() + 45].strip()}...")
-    if ANLAGE_PFLICHTSEITE in alle:
-        ganz = re.sub(r"\s+", " ", "".join(t for _, _, t in alle[ANLAGE_PFLICHTSEITE]))
-        if ANLAGE_PFLICHTSATZ not in ganz.lower():
-            raus.append(f"{ANLAGE_PFLICHTSEITE}  securities  the sentence required verbatim by "
-                        f"the building brief is missing: “…{ANLAGE_PFLICHTSATZ}.”")
+    raus += pruefe_meldeliste(alle)
     return raus
 
 
@@ -741,7 +819,7 @@ ZAHL = re.compile(r"[\d][\d.,]*")
 
 def _zahl(roh: str) -> float | None:
     s = roh.strip().rstrip(".,")
-    # 2,600 and 2.600 are both two thousand six hundred; 3.12 is a version.
+    # 1,500 and 1.500 are both one thousand five hundred; 3.12 is a version.
     if re.fullmatch(r"\d{1,3}(?:[.,]\d{3})+", s):
         return float(re.sub(r"[.,]", "", s))
     try:

@@ -16,9 +16,9 @@ snapshot in snapshot/ and checks the two figures the README states about the
 built site - its first load in bytes and how many source links there are -
 against the files actually produced. A number nobody measures goes stale
 without anybody noticing; both of these already did once. The same run also
-holds the hand-written small map, seiten/mini-karte.html - since 10.10.2026 the
-one system map this site publishes - against the large map it distils, which is
-read from outside this repository - see check_mini_karte(). And it holds
+holds both system maps, as built, against the list of applications on the
+Proof page of their language and refuses port numbers on them - see
+check_mini_karte(). And it holds
 every page it has just built against the rules for in-app browsers - the
 WebViews inside Instagram and its kind - see check_webview(). And it refuses
 any half-merged text: a git conflict marker in a source, in a word list, in the
@@ -44,10 +44,8 @@ DIST = ROOT / "dist"
 # The public origin. One place to change when the custom domain arrives:
 # canonical URLs, og:url, sitemap.xml, robots.txt and llms.txt all read it.
 HOST = "https://worldofdizzi.com"
-# This site's own repository. The footer of every page quotes the length of the
-# file below, and /numbers/ states that exactly one figure on this site cannot
-# be checked from outside. That sentence is only true while the file behind the
-# build figure is reachable - so the site links itself, and this is where.
+# This site's own repository. llms.txt links it as the source of the build
+# script, so the file that builds the site stays reachable from it.
 SELBST = "https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web"
 
 # The code the site talks about used to sit in a second, separate repository.
@@ -80,20 +78,22 @@ SOZIAL: list[tuple[str, str]] = [
     ("X", "https://x.com/DavidKrause188"),
     ("Instagram", "https://www.instagram.com/dizz_network_dizzik/"),
 ]
+# Out of the footer, on David's word of 29.11.2026, until this site has an X
+# profile under its own name: the address of the one above carries a personal
+# name, and outward that name stands in the Impressum and nowhere else. The
+# Impressum section below still reads SOZIAL whole, so it is untouched.
+NICHT_IM_FUSS = {"X"}
 
-# The footer of every page quotes the length of this file, and /numbers/ quotes
-# it twice. That figure was wrong once already - the footer said "100-line"
-# while the file had 530 - and it went wrong again the moment this file grew by
-# nine lines. A number that describes the builder is therefore measured BY the
-# builder, at build time, and never typed anywhere. Editing this file now
-# changes the pages, which makes `bake.py --check` fail until they are rebaked.
+# The length of this file, measured by the builder at build time and never
+# typed anywhere. Since 29.11.2026 no page quotes it; the two values stay
+# available to the templates as {{BAKERZEILEN}} and {{BAKERCODE}}.
 _EIGENE_ZEILEN = Path(__file__).read_text(encoding="utf-8").splitlines()
 BAKER_ZEILEN = len(_EIGENE_ZEILEN)
 BAKER_CODE = sum(1 for z in _EIGENE_ZEILEN if z.strip())
 
 OG_ALT = (
-    "the world of dizzi — dark title card with the numbers "
-    "10 applications, 2,600+ commits, ~100,000 lines of Python, 2,667 tests"
+    "the world of dizzi — dark title card: Dependable AI agents. With rules, "
+    "checks and memory. AI agents made to measure."
 )
 
 # --------------------------------------------------------------------------
@@ -108,38 +108,74 @@ OG_ALT = (
 PAGES: list[dict] = [
     dict(
         src="index.html", out="index.html", path="/", lang="en",
-        title="the world of dizzi — one person, ten applications",
-        desc="A personal, local-first AI network: ten applications, one shared "
-             "contract, built by one person with AI coding assistants. "
-             "Documents public, code private.",
+        title="the world of dizzi — dependable AI agents, made to measure",
+        desc="Dependable AI agents. With rules, checks and memory. AI agents made "
+             "to measure, local where you want it.",
         alt="/de/", jsonld="start",
+    ),
+    # The offer, the proof and the stance - the three doors of the rebuild of
+    # 29.11.2026.
+    dict(
+        src="services.html", out="services/index.html", path="/services/", lang="en",
+        title="Services — dependable AI agents | the world of dizzi",
+        desc="For small businesses that work with AI agents: a first conversation, a "
+             "one-day pilot, the AI agent kit set up in your business, and care.",
+        alt="/de/leistungen/",
+    ),
+    dict(
+        src="de-leistungen.html", out="de/leistungen/index.html", path="/de/leistungen/",
+        lang="de", title="Leistungen — verlässliche KI-Agenten | the world of dizzi",
+        desc="Für kleine Betriebe mit KI-Agenten: Erstgespräch, ein Tag Probe, der "
+             "KI-Baukasten in Ihrem Betrieb und Pflege nach jedem Update.",
+        alt="/services/",
+    ),
+    dict(
+        src="proof.html", out="proof/index.html", path="/proof/", lang="en",
+        title="Proof — how I work | the world of dizzi",
+        desc="Where you can see how I work: my own applications, each in one sentence, "
+             "and the pages behind them.",
+        alt="/de/nachweis/",
+    ),
+    dict(
+        src="de-nachweis.html", out="de/nachweis/index.html", path="/de/nachweis/",
+        lang="de", title="Nachweis — wie ich arbeite | the world of dizzi",
+        desc="Woran Sie sehen, wie ich arbeite: meine eigenen Anwendungen, je in einem "
+             "Satz, und die Seiten dahinter.",
+        alt="/proof/",
+    ),
+    dict(
+        src="haltung.html", out="de/haltung/index.html", path="/de/haltung/", lang="de",
+        title="Haltung | the world of dizzi",
+        desc="Mein eigener Teil des Hauses, kein Teil des Angebots: Balance, Schwelle, "
+             "Der Deckel und Dank.",
+        alt="/stance/",
+    ),
+    dict(
+        src="stance.html", out="stance/index.html", path="/stance/", lang="en",
+        title="Stance | the world of dizzi",
+        desc="My own part of the house, not part of the offer: Balance, the threshold, "
+             "not knowing, and thanks.",
+        alt="/de/haltung/",
     ),
     dict(
         src="system.html", out="system/index.html", path="/system/", lang="en",
         title="Architecture & the app contract | the world of dizzi",
-        desc="How ten applications behave like one: a headless core on :8200, "
-             "the App Contract, the shared appkit library and read-only "
-             "cross-connections.",
+        desc="How applications behave like one: a headless core, the App Contract, "
+             "the shared appkit library and read-only cross-connections.",
         alt="/de/system/",
     ),
     dict(
         src="apps.html", out="apps/index.html", path="/apps/", lang="en",
-        title="The ten applications | the world of dizzi",
+        title="The applications | the world of dizzi",
         desc="Core, money, communication, creating, memory, management, news, "
-             "health, admin and a trading fleet — each on its own port, each "
-             "with a source link.",
+             "health and admin — each built to run on its own.",
         alt="/de/apps/",
     ),
-    dict(
-        src="numbers.html", out="numbers/index.html", path="/numbers/", lang="en",
-        title="How the numbers were counted | the world of dizzi",
-        desc="The six figures this site leads with — how each was counted, when it was "
-             "measured, and which one cannot be checked publicly.",
-        alt="/de/zahlen/",
-    ),
+    # The page on how the figures were counted left the site on 29.11.2026, in
+    # both languages, together with its sources.
     dict(
         src="method.html", out="method/index.html", path="/method/", lang="en",
-        title="The method — how this gets built | the world of dizzi",
+        title="How I work — the method | the world of dizzi",
         desc="Written law before code, contracts before features, research "
              "before decisions, an orchestra of AI build chats and human gates "
              "on everything irreversible.",
@@ -148,7 +184,7 @@ PAGES: list[dict] = [
     dict(
         src="journey.html", out="journey/index.html", path="/journey/", lang="en",
         title="Journey — dated milestones | the world of dizzi",
-        desc="From the first trading validation nights in June 2026 to the "
+        desc="From the first written laws in June 2026 to the "
              "public extract of 23 July and the site in October 2026 — every "
              "node dated.",
         alt="/de/chronik/",
@@ -156,9 +192,8 @@ PAGES: list[dict] = [
     dict(
         src="vision.html", out="vision/index.html", path="/vision/", lang="en",
         title="From project to company | the world of dizzi",
-        desc="Where the project stands, why the contract architecture scales, "
-             "and what I am opening: early conversations with partners and "
-             "investors.",
+        desc="Where the project stands, how it is built, "
+             "and where it is heading.",
         alt="/de/vision/",
     ),
     dict(
@@ -191,39 +226,18 @@ PAGES: list[dict] = [
         alt="/dizzcube/", langlink='<a class="nav-lang" href="/dizzcube/" lang="en" '
                                   'hreflang="en">English</a>',
     ),
-    # DRAFT - not to be published without David's word. The two entries below
-    # are the same page in both languages; the third, further down, is the
-    # variant that names a time window and is linked from nowhere.
-    dict(
-        src="travel.html", out="travel/index.html", path="/travel/", lang="en",
-        title="Why San Francisco | the world of dizzi",
-        desc="Why the next step of this project points at San Francisco: to keep "
-             "building, to show the work as it is, and to learn from the people "
-             "doing the same.",
-        alt="/de/reise/", langlink='<a class="nav-lang" href="/de/reise/" lang="de" '
-                                  'hreflang="de">Deutsch</a>',
-    ),
-    dict(
-        src="de-reise.html", out="de/reise/index.html", path="/de/reise/", lang="de",
-        title="Warum San Francisco | the world of dizzi",
-        # German says the same thing in more characters, and 155 is the limit
-        # pruefen.py enforces - this one ran to 159 on the first bake, exactly
-        # as the German entry page above once ran to 209.
-        desc="Warum der nächste Schritt dieses Projekts nach San Francisco zeigt: "
-             "weiterbauen, die Arbeit zeigen, wie sie ist, und von denen lernen, "
-             "die dasselbe tun.",
-        alt="/travel/", langlink='<a class="nav-lang" href="/travel/" lang="en" '
-                                'hreflang="en">English</a>',
-    ),
+    # The travel page in both languages stood here until 29.11.2026. It is a
+    # draft again, on David's word of that day - out of the menu and off the
+    # site until he releases it anew. Its two entries wait in ENTWURF below,
+    # built into nothing.
     dict(
         src="de.html", out="de/index.html", path="/de/", lang="de",
-        title="the world of dizzi — ein Mensch, zehn Anwendungen",
+        title="the world of dizzi — verlässliche KI-Agenten nach Maß",
         # 155 characters is the limit pruefen.py enforces; the version pushed on
         # 27.07. ran to 209 and the gate was red on main until this shortening.
         # Same claim, nothing dropped that "neun ... der Kern" does not imply.
-        desc="Ein persönliches, lokal-first KI-Netzwerk: neun Anwendungen sprechen "
-             "einen gemeinsamen Vertrag, der Kern sammelt ihn ein. Die Dokumente "
-             "sind öffentlich.",
+        desc="Verlässliche KI-Agenten. Mit Regeln, Prüfungen und Gedächtnis. "
+             "KI-Agenten nach Maß. Lokal, wo gewünscht.",
         alt="/",
     ),
     dict(
@@ -284,7 +298,7 @@ PAGES: list[dict] = [
         lang="de",
         title="Die Karte, klein | the world of dizzi",
         desc="Die große Systemkarte, destilliert für die Hand: der Netz-Ring, die "
-             "fünf Schichten und die zehn Anwendungen mit ihren Ports.",
+             "fünf Schichten und die Anwendungen.",
         alt="/system-map/",
     ),
     # Twins, 10.10.2026, on the word of the hand that holds the house: choose the
@@ -299,22 +313,22 @@ PAGES: list[dict] = [
     dict(
         src="de-vision.html", out="de/vision/index.html", path="/de/vision/", lang="de",
         title="Vom Projekt zum Unternehmen | the world of dizzi",
-        desc="Wo das Projekt steht, warum die Vertrags-Architektur wächst und was ich "
-             "öffne: frühe Gespräche mit Partnern und Investoren.",
+        desc="Wo das Projekt steht, wie es gebaut ist und wohin "
+             "es geht.",
         alt="/vision/",
     ),
     dict(
         src="system-map.html", out="system-map/index.html", path="/system-map/", lang="en",
         title="The map, small | the world of dizzi",
         desc="The large system map, distilled for the hand: the network ring, the five "
-             "layers and the ten applications with their ports.",
+             "layers and the applications.",
         alt="/mini-karte/",
     ),
     dict(
         src="de-system.html", out="de/system/index.html", path="/de/system/", lang="de",
         title="Architektur & der App-Vertrag | the world of dizzi",
-        desc="Wie zehn Anwendungen wie eine wirken: ein Kern auf :8200, der App-Vertrag, "
-             "die gemeinsame Bibliothek appkit und Querverbindungen, die nur lesen.",
+        desc="Wie Anwendungen wie eine wirken: ein Kern, der App-Vertrag, die gemeinsame "
+             "Bibliothek appkit und Querverbindungen, die nur lesen.",
         alt="/system/",
     ),
     dict(
@@ -327,7 +341,7 @@ PAGES: list[dict] = [
     dict(
         src="de-chronik.html", out="de/chronik/index.html", path="/de/chronik/", lang="de",
         title="Chronik — datierte Meilensteine | the world of dizzi",
-        desc="Von den ersten Nächten der Trading-Validierung im Juni 2026 bis zum "
+        desc="Von den ersten geschriebenen Gesetzen im Juni 2026 bis zum "
              "öffentlichen Auszug vom 23. Juli und zur Website im Oktober 2026 – jeder "
              "Punkt datiert.",
         alt="/journey/",
@@ -345,24 +359,17 @@ PAGES: list[dict] = [
     ),
     dict(
         src="de-methode.html", out="de/methode/index.html", path="/de/methode/", lang="de",
-        title="Die Methode — wie das hier gebaut wird | the world of dizzi",
+        title="Arbeitsweise — die Methode | the world of dizzi",
         desc="Gesetz vor Code, Verträge vor Funktionen, Recherche vor Entscheidungen, "
              "Bau-Chats der KI im Orchester und ein Mensch vor allem Unumkehrbaren.",
         alt="/method/",
     ),
     dict(
         src="de-apps.html", out="de/apps/index.html", path="/de/apps/", lang="de",
-        title="Die zehn Anwendungen | the world of dizzi",
+        title="Die Anwendungen | the world of dizzi",
         desc="Kern, Geld, Kommunikation, Medien, Wissen, Agenten, Nachrichten, Gesundheit, "
-             "Verwaltung und eine Trading-Flotte – jede auf eigenem Port.",
+             "Verwaltung – jede gebaut, um für sich zu laufen.",
         alt="/apps/",
-    ),
-    dict(
-        src="de-zahlen.html", out="de/zahlen/index.html", path="/de/zahlen/", lang="de",
-        title="Wie die Zahlen gezählt wurden | the world of dizzi",
-        desc="Die sechs Zahlen, mit denen diese Website beginnt – wie jede gezählt wurde, "
-             "wann sie gemessen wurde und welche sich öffentlich nicht prüfen lässt.",
-        alt="/numbers/",
     ),
     dict(
         src="impressum.html", out="impressum/index.html", path="/impressum/",
@@ -376,6 +383,17 @@ PAGES: list[dict] = [
         lang="de", title="Datenschutzerklärung | the world of dizzi",
         desc="Welche Daten beim Besuch dieser Website anfallen – und welche nicht.",
         noindex=True, nomap=True,
+        alt="/privacy/",
+    ),
+    # The privacy policy in English, 29.11.2026: a faithful translation of the
+    # German page, which stays authoritative and says so at the top.
+    dict(
+        src="privacy.html", out="privacy/index.html", path="/privacy/",
+        lang="en", title="Privacy policy | the world of dizzi",
+        desc="Which data a visit to this website creates - and which it does not. "
+             "English translation; the German version applies.",
+        noindex=True, nomap=True,
+        alt="/datenschutz/",
     ),
     dict(
         src="404.html", out="404.html", path="/404.html", lang="en",
@@ -395,6 +413,34 @@ PAGES: list[dict] = [
     ),
 ]
 
+# DRAFT - not to be published without David's word. The travel page, the same
+# page in both languages. Nothing reads this list: no page, no menu entry, no
+# sitemap row and no line of llms.txt comes from it. Publishing it again is
+# moving the two entries back into PAGES and the menu line back into NAV.
+ENTWURF: list[dict] = [
+    dict(
+        src="travel.html", out="travel/index.html", path="/travel/", lang="en",
+        title="Why San Francisco | the world of dizzi",
+        desc="Why the next step of this project points at San Francisco: to keep "
+             "building, to show the work as it is, and to learn from the people "
+             "doing the same.",
+        alt="/de/reise/", langlink='<a class="nav-lang" href="/de/reise/" lang="de" '
+                                  'hreflang="de">Deutsch</a>',
+    ),
+    dict(
+        src="de-reise.html", out="de/reise/index.html", path="/de/reise/", lang="de",
+        title="Warum San Francisco | the world of dizzi",
+        # German says the same thing in more characters, and 155 is the limit
+        # pruefen.py enforces - this one ran to 159 on the first bake, exactly
+        # as the German entry page above once ran to 209.
+        desc="Warum der nächste Schritt dieses Projekts nach San Francisco zeigt: "
+             "weiterbauen, die Arbeit zeigen, wie sie ist, und von denen lernen, "
+             "die dasselbe tun.",
+        alt="/travel/", langlink='<a class="nav-lang" href="/travel/" lang="en" '
+                                'hreflang="en">English</a>',
+    ),
+]
+
 # NOT a page - and since 10.09.2026 not in this repository either. A draft of
 # the travel page that named a time window used to sit in seiten/, deliberately
 # in no PAGES entry so that it reached no build output. That reasoning covered
@@ -408,26 +454,19 @@ PAGES: list[dict] = [
 # --------------------------------------------------------------------------
 
 NAV = [
-    # DizzCube leads the menu: the game of this house, first on the word of the
-    # hand that holds it (08.10.2026, "at the very start"; the name 09.10.2026).
-    # On a German page the entry leads to the German twin /de/dizzcube/, like
-    # every entry whose page has one - nav_html() derives that from the alt pair
-    # in PAGES.
+    # Six entries since 29.11.2026:
+    # the offer first, the game in the middle, the stance behind its own door.
+    # Everything that stood here before is one level down - System, Apps,
+    # Numbers, Journey, Vision and the map under Proof; Balance, Threshold, Not
+    # Knowing and Thanks under Stance. On a German page every entry leads to the
+    # German twin where one exists - nav_html() derives that from the alt pairs
+    # in PAGES. The travel page stays out (ENTWURF above).
+    ("/services/", "Services", "Leistungen"),
+    ("/method/", "How I work", "Arbeitsweise"),
+    ("/proof/", "Proof", "Nachweis"),
     ("/dizzcube/", "DizzCube", "DizzCube"),
-    ("/system/", "System", "System"),
-    ("/apps/", "Apps", "Apps"),
-    ("/method/", "Method", "Methode"),
-    ("/numbers/", "Numbers", "Zahlen"),
-    ("/journey/", "Journey", "Chronik"),
-    ("/vision/", "Vision", "Vision"),
-    ("/balance/", "Balance", "Balance"),
-    ("/schwelle/", "Threshold", "Schwelle"),
-    ("/deckel/", "Not Knowing", "Der Deckel"),
-    ("/dank/", "Thanks", "Dank"),
-    # DRAFT. "Journey" is already taken by the dated chronicle, so the travel
-    # page is named for its destination instead of for the word.
-    ("/travel/", "Travel", "Reise"),
-    ("/about/", "About", "Kontakt"),
+    ("/stance/", "Stance", "Haltung"),
+    ("/about/", "Contact", "Kontakt"),
 ]
 
 # --------------------------------------------------------------------------
@@ -450,7 +489,9 @@ SPRUNG_MARKE = {"en": " (EN)", "de": " (DE)"}
 # The legal pages are authoritative in German. The footer leads to that version on
 # every page, one click away as before; a translation, where one exists, is
 # reached through the language switch of the legal page itself.
-BINDEND = {"/impressum/", "/datenschutz/"}
+# Since 29.11.2026 the privacy policy has an English translation, and the
+# footer of an English page leads there; the Impressum stays German-first.
+BINDEND = {"/impressum/"}
 
 
 def zwilling(ziel: str, lang: str) -> tuple[str, str, str]:
@@ -483,16 +524,15 @@ T = {
         HL_EN="",
         SOURCE="Documents",
         FOOT_CLAIM="Documents public, code private. All rights reserved.",
-        FOOT_STATUS="Independent project — incorporation ahead.",
+        FOOT_STATUS="Sole proprietorship since October 2026.",
         FOOT_LEGALLABEL="Legal",
         FOOT_SOZIALLABEL="Profiles",
         IMPRESSUM="Impressum",
         DATENSCHUTZ="Privacy",
         FOOT_TOP="Back to top",
-        # The link inside is written per page by verweis(), like every link of
-        # the chrome, so a German twin of /numbers/ is reached the day it exists.
         FOOT_BUILT="Built with a {{BAECKER}}. No cookies, no trackers, no external requests.",
-        BAECKER_TEXT=f"{BAKER_ZEILEN}-line Python baker",
+        # Plain text since 29.11.2026: no line count and no link.
+        BAECKER_TEXT="small Python baker",
     ),
     "de": dict(
         SKIP="Zum Inhalt springen",
@@ -507,7 +547,7 @@ T = {
         SOURCE="Dokumente",
         FOOT_CLAIM="Dokumente öffentlich, Code privat. Alle Rechte "
                    "vorbehalten.",
-        FOOT_STATUS="Unabhängiges Projekt — Gründung in Vorbereitung.",
+        FOOT_STATUS="Einzelunternehmen seit Oktober 2026.",
         FOOT_LEGALLABEL="Rechtliches",
         FOOT_SOZIALLABEL="Profile",
         IMPRESSUM="Impressum",
@@ -515,7 +555,7 @@ T = {
         FOOT_TOP="Nach oben",
         FOOT_BUILT="Gebacken von einem {{BAECKER}}. Keine Cookies, keine Tracker, keine "
                    "externen Aufrufe.",
-        BAECKER_TEXT=f"{BAKER_ZEILEN}-Zeilen-Python-Skript",
+        BAECKER_TEXT="kleinen Python-Skript",
     ),
 }
 
@@ -529,7 +569,7 @@ JSONLD = {
       "url": "%(host)s/",
       "name": "the world of dizzi",
       "inLanguage": "en",
-      "description": "A personal, local-first AI network: ten applications, one shared architecture.",
+      "description": "Dependable AI agents. With rules, checks and memory.",
       "publisher": { "@id": "%(host)s/#person" }
     },
     {
@@ -543,8 +583,7 @@ JSONLD = {
     {
       "@type": "SoftwareSourceCode",
       "name": "the world of dizzi",
-      "description": "Ten local-first applications around a headless core, joined by one written app contract. A curated set of documents is published; the code is not.",
-      "codeRepository": "%(repo)s",
+      "description": "Local-first applications around a headless core, joined by one written app contract. A curated set of documents is published; the code is not.",
       "programmingLanguage": "Python",
       "runtimePlatform": "Python 3.12",
       "author": { "@id": "%(host)s/#person" },
@@ -590,12 +629,8 @@ def nav_html(page: dict) -> str:
     # the site that day. Until then a CSS pair - .nur-breit / .nur-schmal - sent
     # a wide screen to the large map and a narrow one to the small; with one map
     # there is nothing left to choose.
-    ziel, hl, marke = zwilling("/mini-karte/", lang)
-    cur = ' aria-current="page"' if page["path"] in ("/mini-karte/", ziel) else ""
-    items.append(
-        f'<li><a class="nav-karte" href="{ziel}"{cur}{hl}>'
-        f'{T[lang]["MAP"]}{marke}</a></li>'
-    )
+    # Since 29.11.2026 the map is no menu entry of its own: it sits under Proof,
+    # and the footer still links it on every page.
     return "\n        ".join(items)
 
 
@@ -611,7 +646,7 @@ def sozial_fuss(lang: str) -> str:
     purpose: the stylesheet addresses `.fuss nav ul` and `.fuss nav a`, every
     nav inside the footer, so this needs no stylesheet change at all and cannot
     drift away from its neighbour later."""
-    eintraege = sozial_eintraege()
+    eintraege = [(n, u) for n, u in sozial_eintraege() if n not in NICHT_IM_FUSS]
     if not eintraege:
         return ""
     zeilen = "\n".join(
@@ -760,7 +795,7 @@ def build() -> dict[str, bytes]:
             FUSS_IMPRESSUM=verweis("/impressum/", lang, T[lang]["IMPRESSUM"]),
             FUSS_DATENSCHUTZ=verweis("/datenschutz/", lang, T[lang]["DATENSCHUTZ"]),
             FUSS_STATUS=verweis("/vision/", lang, T[lang]["FOOT_STATUS"]),
-            BAECKER=verweis("/numbers/#baecker", lang, T[lang]["BAECKER_TEXT"]),
+            BAECKER=T[lang]["BAECKER_TEXT"],
         )
         # The language switch leads to the same page in the other language -
         # every page with a twin, not only the two front doors (10.10.2026). A
@@ -839,17 +874,20 @@ def robots() -> str:
 def llms() -> str:
     return f"""# the world of dizzi
 
-> One person, ten local-first applications, one shared architecture - a
-> personal AI network. A curated set of documents is public; the code is not.
+> Dependable AI agents. With rules, checks and memory.
+> AI agents made to measure, local where you want it. A curated set of
+> documents is public; the code is not.
 
 ## Start here
+- [Services]({HOST}/services/): a first conversation, a one-day pilot, the AI agent kit set up in your business, and care; also software and websites to order
+- [How I work]({HOST}/method/): written laws, contracts, AI build-chat orchestration
+- [Proof]({HOST}/proof/): my own applications, each in one sentence, and the pages behind them
+- [Stance]({HOST}/stance/): my own part of the house, not part of the offer
 - [The system]({HOST}/system/): architecture, the app contract, shared core library
-- [The ten applications]({HOST}/apps/): what each app does, and what is published
-- [The system map]({HOST}/mini-karte/): the whole system on one page - the ring around the core, the five layers, the ten applications and their ports - in German; English twin at {HOST}/system-map/
-- [The method]({HOST}/method/): written laws, contracts, AI build-chat orchestration
-- [The numbers]({HOST}/numbers/): the six headline figures, each with its method
+- [The applications]({HOST}/apps/): what each app was built for, and what is published
+- [The system map]({HOST}/mini-karte/): the whole system on one page - the ring around the core, the five layers and the applications - in German; English twin at {HOST}/system-map/
 - [Journey]({HOST}/journey/): dated milestones since June 2026
-- [From project to company]({HOST}/vision/): status, why it scales, what I am opening
+- [From project to company]({HOST}/vision/): status, how it is built, where it is heading
 - [About & contact]({HOST}/about/): who builds this, and how to reach me
 - [Balance]({HOST}/balance/): the essence of the house, quoted word for word - in German
 - [The threshold]({HOST}/schwelle/): the ten laws of the house for people, without a name - in German
@@ -859,22 +897,12 @@ def llms() -> str:
 - [DizzCube]({HOST}/dizzcube/): a game from this house - what it is and how it is played; German twin at {HOST}/de/dizzcube/
 
 ## Source
-- [The published documents]({ORDNER}): 38 documents - the network laws and
-  contracts plus one README per application. The code extract that stood here
-  until 6 August 2026 is no longer part of the current tree
-- [This site's own source]({SELBST}): the build script behind the figure in every footer
+- [This site's own source]({SELBST}): the build script of this site
 - [DizzCube, the game itself]({HOST}/dizzcube/play/): one self-contained file with its own script; once loaded it opens no connection and stores nothing
 
 ## Notes
-- Status: independent project, pre-incorporation. No revenue yet. Since 4 August
-  2026 a small part of the fleet trades with my own money, on my own account; no
-  outside capital, no offer to anyone. Public since 23 July 2026; cut back to a
-  document set on 6 August 2026.
-- The six figures this site leads with are listed at {HOST}/numbers/ with the
-  method that produced each one and the date it was measured. Three of them
-  cannot be checked against the current tree: the commit count is private and stated
-  as a floor for that reason, and the two code figures were measured against the
-  extract that left the current tree on 6 August 2026. Each says so in its own entry.
+- Status: sole proprietorship since 1 October 2026. Public since 23 July 2026;
+  cut back to a document set on 6 August 2026.
 - German entry page: {HOST}/de/. Most pages have a twin in the other language; each
   names it in the hreflang links of its head, and the language switch on the page
   leads there. The legal pages are authoritative in German; an English translation of the
@@ -977,7 +1005,7 @@ DEPLOY_BLOCKERS = {
 # the principle outward, never the private name for it; the house's rule of
 # address: outward, official, in print - always the name the Impressum carries. §0h says
 # of itself "es bleibt privat" - but /balance/ quotes docs/00 word for word, and
-# a sentence is not a mechanism. This is the mechanism (WA 171/172, 09.09.2026,
+# a sentence is not a mechanism. This is the mechanism (09.09.2026,
 # on David's word "ja bau die Wache").
 #
 # A hit is a FAULT, not a deploy blocker: the bake refuses to write dist/ at
@@ -1217,9 +1245,8 @@ def check_snapshot_links(tree: dict[str, bytes]) -> list[str]:
 
 def check_linkzahl(gemessen: int) -> list[str]:
     """The README quotes how many source links the site carries. A quoted figure
-    that nothing measures is precisely what /numbers/ spends a page arguing
-    against, so it gets the same treatment as the first-load figure: measured
-    here, at build time, and never trusted."""
+    that nothing measures goes stale in silence, so it gets the same treatment as
+    the first-load figure: measured here, at build time, and never trusted."""
     readme = ROOT / "README.md"
     if not readme.exists():
         return []
@@ -1235,10 +1262,10 @@ def check_linkzahl(gemessen: int) -> list[str]:
 
 
 def check_readme(tree: dict[str, bytes]) -> list[str]:
-    """The README states that first load in bytes. The figure went stale twice
-    while /numbers/ was being written - once when the stylesheet grew, once when
-    a single link was added to the footer - and nothing noticed either time. It
-    is a measurement, so it is measured here rather than trusted."""
+    """The README states that first load in bytes. The figure went stale twice -
+    once when the stylesheet grew, once when a single link was added to the
+    footer - and nothing noticed either time. It is a measurement, so it is
+    measured here rather than trusted."""
     readme = ROOT / "README.md"
     if not readme.exists():
         return []
@@ -1255,76 +1282,90 @@ def check_readme(tree: dict[str, bytes]) -> list[str]:
 
 
 # --------------------------------------------------------------------------
-# the small map has to keep up with the large one
+# the two maps against the list of applications
 # --------------------------------------------------------------------------
-# The large system map is authored in the dizz-network repository and is never
-# edited here. Since 10.10.2026 it is no longer published - not on the site and
-# not in this repository: seiten/mini-karte.html, which says the same things by
-# hand in a tenth of the bytes, is the one map the site carries. The large one
-# is read where it is authored, outside every public repository, like the
-# house's private words above (KARTE_QUELLE below), and a bake that cannot read
-# it fails instead of passing without a check. Two files that state the same
-# facts and are maintained apart drift apart; this is the machine that notices.
-#
-# The set of application ports is DERIVED from the map and never listed here.
-# A list would be wrong on the day an eleventh application arrives, and it
-# would be wrong in silence - the mini map would keep its ten, the list would
-# agree with it, and every gate would stay green while the two maps said
-# different things.
-#
-# Two narrow patterns rather than one broad ":8\d{3}", because the map carries
-# more ports than it has applications: :8317 and :8422 stand in the prose of
-# two "Gotcha" lines as the isolated test proxies of Healthy and Admin. A broad
-# match would demand both of them on the mini map, where they have no business
-# being. What does mean "this is an application" is the port in the header of
-# an application card and the port in the node data of the map's own diagram.
-# Both are read and they have to agree: if they ever do not, the map has
-# changed shape, and a check that no longer knows what it is looking at reports
-# a fault rather than a pass.
-KARTE_PORT_KOPF = re.compile(r'<span class="port">:(\d{4})</span>')
-KARTE_PORT_KNOTEN = re.compile(r"pt:':(\d{4})'")
-MINI_PORT = re.compile(r":(\d{4})")
-# Where the large map is authored, next to this repository's folder - the same
-# kind of path as ESSENZ_SPERRE. Set DIZZI_SYSTEMKARTE to override it.
-KARTE_QUELLE = Path(
-    os.environ.get("DIZZI_SYSTEMKARTE")
-    or ROOT.parent / "dizz-network" / "_netzwerk" / "SYSTEM_KARTE.html"
-)
+# Since 29.11.2026 the maps show
+# the applications by name and by what each was built for - no port numbers.
+# This check holds each map, as built, against the Proof page of its own
+# language: the German map against /de/nachweis/, the English map against
+# /proof/. For each pair it compares
+#   - the visible names of the entries (the tile names on the map, the bold
+#     names on the Proof page), so an entry that carries no link counts too;
+#   - the links into the applications page, both ways;
+#   - every name of the form "Dizz <Name>" or "Dizzi <Name>" in the visible
+#     text of the map, so a foreign entry written as plain text is caught;
+#   - every four-digit number in the visible text of the map, with or without
+#     a colon, and any ":NNNN" anywhere in the page - except the years listed
+#     in KARTE_JAHRE, one by one.
+# Fail closed: a page that was not built, or a Proof page that names fewer
+# than two applications, is a fault.
+# What it does NOT catch, as measured by an independent reader on 29.11.2026:
+#   - a foreign name that does not follow "Dizz <Capital>", such as
+#     "DizzExample" or "Dizz example";
+#   - anything that stands only in an attribute (a title, an aria label);
+#   - numbers with five or more digits (":18200") or with separators ("8.200");
+#   - links that point at the wrong application (two links swapped), or at
+#     the other language's applications page;
+#   - a year that is also allowed, such as "Port 2026";
+#   - the labels on the ring drawing, which use short forms ("Comm.", "Mgmt");
+#   - whether the sentence on a tile is true.
+# So the sentence on the map says only what it does: it compares names and
+# links with the Proof page and reports four-digit numbers in the map text.
+KARTE_PAARE = (("mini-karte/index.html", "de/nachweis/index.html"),
+               ("system-map/index.html", "proof/index.html"))
+KARTE_JAHRE = {"2026"}          # "Stand: November 2026" / "As of November 2026"
+APP_ANKER = re.compile(r'href="(?:/de)?/apps/#([a-z]+)"')
+NACHWEIS_NAME = re.compile(r'href="(?:/de)?/apps/#[a-z]+"><b>([^<]+)</b>')
+KACHEL_NAME = re.compile(r'<span class="kn">([^<]+)</span>')
+DIZZ_NAME = re.compile(r"\bDizzi?[- ][A-Z][a-z]+\b")
+VIER_ZIFFERN = re.compile(r"(?<![\d.,])\d{4}(?![\d.,])")
+DOPPELPUNKT_PORT = re.compile(r":\d{4}\b")
 
 
-def check_mini_karte() -> list[str]:
-    mini = SEITEN_DIR / "mini-karte.html"
-    try:
-        text = KARTE_QUELLE.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError) as e:
-        # Fail closed, like the house's private words: a check that cannot see
-        # its source reads exactly like a pass.
-        return ["system map source outside the repository not readable - the "
-                f"mini map cannot be checked: {e}"]
-    if not mini.exists():
-        return ["seiten/mini-karte.html is missing - it is the one system map "
-                "this site publishes"]
+def _sichtbar(html_text: str) -> str:
+    t = re.sub(r"<(script|style)\b.*?</\1\s*>", " ", html_text, flags=re.S | re.I)
+    return html.unescape(re.sub(r"<[^>]+>", " ", t))
 
-    koepfe = set(KARTE_PORT_KOPF.findall(text))
-    knoten = set(KARTE_PORT_KNOTEN.findall(text))
-    if len(koepfe) < 2 or len(knoten) < 2:
-        # A pattern that matches nothing reads exactly like a clean run.
-        return [f"the system map yields {len(koepfe)} application header port(s) "
-                f"and {len(knoten)} diagram node port(s) - its markup has changed "
-                "and the mini map cannot be checked against it any more"]
-    if koepfe != knoten:
-        return ["the system map disagrees with itself about which ports belong to "
-                f"an application: its cards say {sorted(koepfe)}, its own diagram "
-                f"says {sorted(knoten)}"]
 
-    klein = set(MINI_PORT.findall(mini.read_text(encoding="utf-8")))
+def _name(n: str) -> str:
+    return re.sub(r"[\s-]+", "", html.unescape(n)).lower()
+
+
+def check_mini_karte(tree: dict[str, bytes]) -> list[str]:
     faults = []
-    for port in sorted(koepfe - klein):
-        faults.append(f"seiten/mini-karte.html: the system map carries application "
-                      f"port :{port} and the mini map does not")
-    for port in sorted(klein - koepfe):
-        faults.append(f"seiten/mini-karte.html: port :{port} stands on the mini map "
-                      "and is no application port on the system map")
+    for karte, nachweis in KARTE_PAARE:
+        quelle, data = tree.get(nachweis), tree.get(karte)
+        if quelle is None or data is None:
+            faults.append(f"{karte} or {nachweis} was not built - the map cannot be "
+                          "checked against its list of applications")
+            continue
+        q = quelle.decode("utf-8")
+        soll_namen = {_name(n) for n in NACHWEIS_NAME.findall(q)}
+        soll_anker = set(APP_ANKER.findall(q))
+        if len(soll_namen) < 2 or len(soll_anker) < 2:
+            # A pattern that matches nothing reads exactly like a clean run.
+            faults.append(f"{nachweis} names {len(soll_namen)} application(s) - its "
+                          "markup has changed and the map cannot be checked against it")
+            continue
+        text = data.decode("utf-8")
+        sicht = _sichtbar(text)
+        ist_namen = {_name(n) for n in KACHEL_NAME.findall(text)}
+        ist_anker = set(APP_ANKER.findall(text))
+        frei = {_name(n) for n in DIZZ_NAME.findall(sicht)}
+        for n in sorted(soll_namen - ist_namen):
+            faults.append(f"{karte}: no entry for '{n}', which {nachweis} lists")
+        for n in sorted((ist_namen | frei) - soll_namen):
+            faults.append(f"{karte}: names '{n}', which {nachweis} does not list")
+        for a in sorted(soll_anker - ist_anker):
+            faults.append(f"{karte}: no link to the application '{a}' that {nachweis} lists")
+        for a in sorted(ist_anker - soll_anker):
+            faults.append(f"{karte}: links to '{a}', which {nachweis} does not list")
+        for m in DOPPELPUNKT_PORT.finditer(text):
+            faults.append(f"{karte}: carries a port number ({m.group(0)})")
+        for m in VIER_ZIFFERN.finditer(sicht):
+            if m.group(0) not in KARTE_JAHRE:
+                faults.append(f"{karte}: carries the four-digit number {m.group(0)}, "
+                              "which reads as a port number")
     return faults
 
 
@@ -1354,7 +1395,7 @@ def check_webview(tree: dict[str, bytes]) -> list[str]:
 # --------------------------------------------------------------------------
 # On the night of 07.08.2026 two nested conflict blocks from a phone-side merge
 # stood committed and PUSHED in README.md, in the middle of a paragraph anybody
-# could read on GitHub. A lane reading the chronicle for its stories found
+# could read on GitHub. A read-through of the chronicle for its stories found
 # them. No gate did, and there were six.
 #
 # Why none of them did is the part worth writing down, because it is the shape
@@ -1527,7 +1568,7 @@ def main(argv: list[str]) -> int:
     tree = build()
 
     faults = (check_links(tree) + check_external(tree) + check_snapshot_links(tree)
-              + check_mini_karte() + check_webview(tree) + check_merge_marker(tree)
+              + check_mini_karte(tree) + check_webview(tree) + check_merge_marker(tree)
               + check_essenz_sperre(tree))
     if check_only:
         faults += compare(tree) + check_readme(tree) + check_html_links(tree)

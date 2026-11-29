@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From project to company | the world of dizzi</title>
-  <meta name="description" content="Where the project stands, why the contract architecture scales, and what I am opening: early conversations with partners and investors.">
+  <meta name="description" content="Where the project stands, how it is built, and where it is heading.">
   <link rel="canonical" href="https://worldofdizzi.com/vision/">
   <link rel="alternate" hreflang="en" href="https://worldofdizzi.com/vision/">
   <link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/vision/">
@@ -14,14 +14,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="the world of dizzi">
   <meta property="og:title" content="From project to company | the world of dizzi">
-  <meta property="og:description" content="Where the project stands, why the contract architecture scales, and what I am opening: early conversations with partners and investors.">
+  <meta property="og:description" content="Where the project stands, how it is built, and where it is heading.">
   <meta property="og:url" content="https://worldofdizzi.com/vision/">
   <meta property="og:locale" content="en_GB">
   <meta property="og:image" content="https://worldofdizzi.com/bilder/og.png">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="the world of dizzi — dark title card with the numbers 10 applications, 2,600+ commits, ~100,000 lines of Python, 2,667 tests">
+  <meta property="og:image:alt" content="the world of dizzi — dark title card: Dependable AI agents. With rules, checks and memory. AI agents made to measure.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/bilder/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/schrift/chakra-400.woff2" as="font" type="font/woff2" crossorigin>
@@ -39,20 +39,12 @@
     <label class="menu-knopf" for="menu-schalter">Menu</label>
     <nav class="nav" aria-label="Main">
       <ul>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/method/">How I work</a></li>
+        <li><a href="/proof/">Proof</a></li>
         <li><a href="/dizzcube/">DizzCube</a></li>
-        <li><a href="/system/">System</a></li>
-        <li><a href="/apps/">Apps</a></li>
-        <li><a href="/method/">Method</a></li>
-        <li><a href="/numbers/">Numbers</a></li>
-        <li><a href="/journey/">Journey</a></li>
-        <li><a href="/vision/" aria-current="page">Vision</a></li>
-        <li><a href="/balance/" hreflang="de">Balance (DE)</a></li>
-        <li><a href="/schwelle/" hreflang="de">Threshold (DE)</a></li>
-        <li><a href="/deckel/" hreflang="de">Not Knowing (DE)</a></li>
-        <li><a href="/thanks/">Thanks</a></li>
-        <li><a href="/travel/">Travel</a></li>
-        <li><a href="/about/">About</a></li>
-        <li><a class="nav-karte" href="/system-map/">System map</a></li>
+        <li><a href="/stance/">Stance</a></li>
+        <li><a href="/about/">Contact</a></li>
         <li><a class="nav-lang" href="/de/vision/" lang="de" hreflang="de">Deutsch</a></li>
       </ul>
     </nav>
@@ -63,10 +55,10 @@
 <section class="hero klein">
   <div class="wrap">
     <p class="strich" role="presentation"></p>
-    <p class="kicker">Status · August 2026</p>
-    <h1>From a personal network to a product family.</h1>
-    <p class="lede">The proof came first. The company follows. This page says where the
-      project actually stands — including the parts that are not finished.</p>
+    <p class="kicker">Status · November 2026</p>
+    <h1>Where the project stands.</h1>
+    <p class="lede">The proof came first, then the founding. This page says where the project
+      actually stands — including the parts that are not finished.</p>
   </div>
 </section>
 
@@ -75,28 +67,15 @@
     <h2>Where it stands today</h2>
     <div class="raster">
       <div>
-        <p class="lang">An independent project, before incorporation. One builder,
+        <p class="lang">A sole proprietorship since 1 October 2026. One builder,
           working with AI coding assistants under a written method that is itself part
-          of the repository. Ten applications, nine of them around one headless core,
+          of the repository. Applications built around one headless core,
           joined by a contract that is enforced by test rather than by memo.</p>
-        <p class="lang">Three of the six figures this site leads with can be checked
-          against the current tree of a public repository: the application count and the document count
-          in the published folder, and the length of the build script in this site’s
-          own. Three cannot — the private commit count, and the two Python figures,
-          whose extract left the current tree on 6 August 2026. Each is named as
-          such, on
-          <a href="/numbers/">the page that states how each of the six was counted
-          &#8594;</a></p>
       </div>
       <div>
         <ul class="liste lang">
-          <li><b>No revenue yet.</b> Nothing has been sold; there are no customers.</li>
-          <li><b>Since 4 August 2026 a small part of the fleet trades with my own
-            money.</b> Trading on my own account, no outside capital, no offer to
-            anyone. There are no results on
-            this page: this site shows how the system is built, not what it earns.</li>
-          <li><b>Public since 23 July 2026</b> — first 966 files of code as one curated
-            commit; since <b>6 August 2026</b> a curated set of <b>38 documents</b>. The
+          <li><b>Public since 23 July 2026</b> — first the code as one curated
+            commit; since <b>6 August 2026</b> a curated set of documents. The
             code is no longer part of the current tree; all rights reserved.</li>
           <li><b>Documentation in German.</b> The code is private; the documents show
             its structure and its rules.</li>
@@ -108,32 +87,28 @@
 
 <section>
   <div class="wrap">
-    <h2>Why it scales</h2>
+    <h2>How it is built</h2>
     <div class="karten reveal mt-m">
       <article class="karte">
         <h3>The contract makes every app separable</h3>
-        <p>Each application already runs alone, on its own port, with its own database.
+        <p>Each application was built to run alone, on its own port, with its own database.
           A written export contract specifies how one app — plus the core and the parts
-          of the shared libraries it actually uses — becomes a self-contained, sellable
-          bundle. To be exact: that contract has <b>design, stubs and contract
+          of the shared libraries it actually uses — becomes a self-contained bundle. To be exact: that contract has <b>design, stubs and contract
           tests — the packaging tooling itself is not built yet</b>.</p>
       </article>
       <article class="karte">
-        <h3>Local-first is a selling point in Europe</h3>
+        <h3>Local-first: the data stays on the machine</h3>
         <p>Data stays on the machine that produced it. Sensitive classes never reach a
           cloud model, by manifest and by default. That is a compliance story that
           starts from architecture instead of from a policy page.</p>
       </article>
       <article class="karte">
-        <h3>The method is the reproducible advantage</h3>
+        <h3>The method is written down</h3>
         <p>Laws, contracts, research protocols and written hand-overs between AI build
-          chats — the same machinery that produced ten applications produces the
-          eleventh. It is written down, which means it can be taught.</p>
+          chats — the same machinery that produced these applications produces
+          the next one. It is written down, which means it can be taught.</p>
       </article>
     </div>
-    <p class="dach mt-m">Read the two contracts this rests on:
-      <a href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/16_APP_VERTRAG_SPEC.md" rel="noopener">docs/16 — the app contract</a><span class="trenn">·</span>
-      <a href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/blob/main/snapshot/docs/66_APP_EXPORT_VERTRAG.md" rel="noopener">docs/66 — the app export contract</a></p>
   </div>
 </section>
 
@@ -148,18 +123,13 @@
       </li>
       <li class="stufe jetzt">
         <span class="st-n" aria-hidden="true">2</span>
-        <span class="st-t">Website &amp; first product editions</span>
+        <span class="st-t">Website and the AI agent kit</span>
         <span class="st-b">In progress.</span>
       </li>
-      <li class="stufe">
-        <span class="st-n" aria-hidden="true">3</span>
-        <span class="st-t">Incorporation</span>
-        <span class="st-b">Germany.</span>
-      </li>
-      <li class="stufe">
-        <span class="st-n" aria-hidden="true">4</span>
-        <span class="st-t">First pilots</span>
-        <span class="st-b">With partners who want the local-first version.</span>
+      <li class="stufe fertig">
+        <span class="st-n" aria-hidden="true">&#10003;</span>
+        <span class="st-t">Founding</span>
+        <span class="st-b">Done — a sole proprietorship in Germany since 1 October 2026.</span>
       </li>
     </ol>
     <p class="hinweis mt-m"><b>No dates I can’t keep — the chronicle
@@ -168,34 +138,6 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <h2>What I am opening</h2>
-    <div class="raster">
-      <div>
-        <p class="lang">Early conversations with partners and investors. If you build
-          in this space, evaluate in it, or would use a local-first version of one of
-          these applications, the useful next step is a conversation — starting from
-          the documents, which are already open to read.</p>
-        <p class="lang"><b>This page is an invitation to talk, not an offer of
-          securities.</b></p>
-        <div class="knoepfe">
-          <a class="knopf prim" href="mailto:kontakt@worldofdizzi.com">Start a conversation <span class="pfeil" aria-hidden="true">&#8594;</span></a>
-          <a class="knopf" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/tree/main/snapshot" rel="noopener">Read the documents first <span class="pfeil" aria-hidden="true">&#8599;</span></a>
-        </div>
-      </div>
-      <div>
-        <blockquote class="gesetz">
-          <span class="lk">Principle · honesty</span>
-          <p>“If a value was never measured, the system says so instead of showing a
-            zero.”</p>
-          <footer>Repository README, <em>Principles</em> — the rule the software obeys,
-            and the reason this page names what isn’t finished.<a class="beleg" href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/tree/main/snapshot#principles" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: the Principles section of the repository README</span></a></footer>
-        </blockquote>
-      </div>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer class="fuss">
@@ -204,25 +146,23 @@
       <a class="marke" href="/">the world of dizzi</a>
       <nav aria-label="Legal">
         <ul>
-          <li><a href="https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/tree/main/snapshot" rel="noopener">Documents &#8599;</a></li>
           <li><a href="/system-map/">System map</a></li>
           <li><a class="nav-lang" href="/de/vision/" lang="de" hreflang="de">Deutsch</a></li>
           <li><a href="/impressum/" hreflang="de">Impressum (DE)</a></li>
-          <li><a href="/datenschutz/" hreflang="de">Privacy (DE)</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
           <li><a href="#top">Back to top <span aria-hidden="true">&#8593;</span></a></li>
         </ul>
       </nav>
     </div>
     <nav class="fuss-sozial" aria-label="Profiles">
       <ul>
-        <li><a href="https://x.com/DavidKrause188" rel="me noopener">X &#8599;</a></li>
         <li><a href="https://www.instagram.com/dizz_network_dizzik/" rel="me noopener">Instagram &#8599;</a></li>
       </ul>
     </nav>
-    <p class="fuss-status"><a href="/vision/">Independent project — incorporation ahead.</a></p>
+    <p class="fuss-status"><a href="/vision/">Sole proprietorship since October 2026.</a></p>
     <div class="fuss-fein">
       <p>Documents public, code private. All rights reserved.</p>
-      <p>Built with a <a href="/numbers/#baecker">1560-line Python baker</a>. No cookies, no trackers, no external requests.</p>
+      <p>Built with a small Python baker. No cookies, no trackers, no external requests.</p>
     </div>
   </div>
 </footer>

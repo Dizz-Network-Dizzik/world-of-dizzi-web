@@ -67,35 +67,27 @@ $muted = New-Object System.Drawing.SolidBrush((Rgb "#9aa4b6"))
 $fWord = New-Object System.Drawing.Font($orbi, 30, [System.Drawing.FontStyle]::Bold, "Pixel")
 $g.DrawString("the world of dizzi", $fWord, (GradBrush 78 378), 78, 72)
 
-$fH1 = New-Object System.Drawing.Font($orbi, 50, [System.Drawing.FontStyle]::Bold, "Pixel")
-$g.DrawString("One person. Ten applications.", $fH1, $white, 74, 158)
-$g.DrawString("One architecture.",             $fH1, $white, 74, 232)
+# The headline the site leads with (29.11.2026), in two lines; no figures. The
+# size steps down from 46px until the wider line fits inside the side margins.
+$h1a = "Dependable AI agents."
+$h1b = "With rules, checks and memory."
+$size = 46
+do {
+  $fH1 = New-Object System.Drawing.Font($orbi, $size, [System.Drawing.FontStyle]::Bold, "Pixel")
+  $wide = [Math]::Max($g.MeasureString($h1a, $fH1).Width, $g.MeasureString($h1b, $fH1).Width)
+  if ($wide -gt ($W - 2 * 74)) { $size -= 2 }
+} while ($wide -gt ($W - 2 * 74) -and $size -gt 30)
+$g.DrawString($h1a, $fH1, $white, 74, 168)
+$g.DrawString($h1b, $fH1, $white, 74, 236)
 
-$fLede = New-Object System.Drawing.Font($chakra, 25, [System.Drawing.FontStyle]::Regular, "Pixel")
-$g.DrawString("A local-first AI network for a whole life — built by one person", $fLede, $muted, 78, 322)
-$g.DrawString("directing AI build chats under written law.",                    $fLede, $muted, 78, 358)
+$fLede = New-Object System.Drawing.Font($chakra, 28, [System.Drawing.FontStyle]::Regular, "Pixel")
+$g.DrawString("AI agents made to measure. Local where you want it.", $fLede, $muted, 78, 340)
 
-$g.FillRectangle((GradBrush 80 420), 80, 428, 330, 3)
-
-# ---- the four numbers -----------------------------------------------------
-$fNum = New-Object System.Drawing.Font($orbi,   38, [System.Drawing.FontStyle]::Bold,    "Pixel")
-$fLbl = New-Object System.Drawing.Font($chakra, 17, [System.Drawing.FontStyle]::Regular, "Pixel")
-
-$cols = @(
-  @{ n = "10";       l = "applications" },
-  @{ n = "2,600+";   l = "commits since June 2026" },
-  @{ n = "~100,000"; l = "lines of Python" },
-  @{ n = "2,667";    l = "tests in the snapshot" }
-)
-$x = 78
-foreach ($c in $cols) {
-  $g.DrawString($c.n, $fNum, $white, $x, 470)
-  $g.DrawString($c.l, $fLbl, $muted, $x + 3, 528)
-  $x += 272
-}
+$g.FillRectangle((GradBrush 80 420), 80, 408, 330, 3)
+"headline {0}px, wider line {1:N0}px of {2}px" -f $size, $wide, ($W - 2 * 74) | Write-Host
 
 $fFoot = New-Object System.Drawing.Font($chakra, 17, [System.Drawing.FontStyle]::Regular, "Pixel")
-$g.DrawString("Source-visible showcase, not open source.   Independent project — incorporation ahead.",
+$g.DrawString("Documents public, code private.   Sole proprietorship since October 2026.",
               $fFoot, (New-Object System.Drawing.SolidBrush((Rgb "#8792a6"))), 78, 578)
 
 # ---- write ----------------------------------------------------------------

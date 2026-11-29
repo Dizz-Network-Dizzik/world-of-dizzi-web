@@ -1986,9 +1986,9 @@ sends
 seventeen
 seventeenth
 stores
-# 2026-09-05 WA 163 — business address kontakt@worldofdizzi.com (about)
+# 2026-09-05 — business address kontakt@worldofdizzi.com (about)
 kontakt
-# 2026-09-09 WA 172 — /deckel/ + /deckel/kinder/ (README-Absatz dazu; latest/shorter/sitemap standen schon vorher im Absatz vom 06.09.)
+# 2026-09-09 — /deckel/ + /deckel/kinder/ (README-Absatz dazu; latest/shorter/sitemap standen schon vorher im Absatz vom 06.09.)
 latest
 shorter
 sitemap
@@ -1999,7 +1999,7 @@ thinkers
 badger
 lantern
 
-# 2026-09-09 WA 172 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
+# 2026-09-09 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
 addition
 advice
 asked
@@ -2008,7 +2008,7 @@ having
 knowing
 understand
 
-# 2026-09-10 WA 173 — /dank/ + README „Thanks“ (jedes Wort vor der Aufnahme gelesen)
+# 2026-09-10 — /dank/ + README „Thanks“ (jedes Wort vor der Aufnahme gelesen)
 advertises
 advertising
 agreed
@@ -2052,7 +2052,7 @@ vanish
 vendor
 wants
 
-# 2026-09-10 WA 173 — /dank/ + README „Thanks“ (jedes Wort vor der Aufnahme gelesen)
+# 2026-09-10 — /dank/ + README „Thanks“ (jedes Wort vor der Aufnahme gelesen)
 bake
 beyond
 except
@@ -2066,7 +2066,7 @@ viewing
 # 2026-09-10 (2) — README „Check it“, Satz zur git-abgeleiteten Dateimenge (jedes Wort vor der Aufnahme gelesen)
 root
 
-# 2026-10-08 WA 212 — README-Absatz zur Umformulierung, /numbers/-Beschreibung (jedes Wort vor der Aufnahme gelesen)
+# 2026-10-08 — README-Absatz zur Umformulierung, /numbers/-Beschreibung (jedes Wort vor der Aufnahme gelesen)
 brought
 embedded
 jointly
@@ -2156,7 +2156,7 @@ spins
 thinking
 vertical
 
-# 2026-10-10 - eine Sprache je Besuch: die deutschen und englischen Zwillinge (Lane WS, WA 214) und die sichtbare Marke (EN)/(DE) (jedes Wort vor der Aufnahme gelesen)
+# 2026-10-10 - eine Sprache je Besuch: die deutschen und englischen Zwillinge und die sichtbare Marke (EN)/(DE) (jedes Wort vor der Aufnahme gelesen)
 allows
 alongside
 answered
@@ -2222,12 +2222,201 @@ vat
 violations
 willing
 
-# 2026-10-10 - README.md, Absatz "The latest change" (README:90-93): vier Woerter, die das Gate schon vor Lane WS meldete (jedes Wort vor der Aufnahme gelesen)
+# 2026-10-10 - README.md, Absatz "The latest change" (README:90-93): vier Woerter, die das Gate schon vorher meldete (jedes Wort vor der Aufnahme gelesen)
 compact
 decor
 hero
 join
 
-# 2026-10-10 - /legal-notice/ nach Rechtswache RW2 F4 (Lane WS, WA 214; jedes Wort vor der Aufnahme gelesen)
+# 2026-10-10 - /legal-notice/ nach Rechtswache RW2 F4 (jedes Wort vor der Aufnahme gelesen)
 authoritative
 convenience
+# 29.11.2026, Umbau der Website
+founding
+dependable
+really
+businesses
+ask
+blocked
+decide
+passed
+stuck
+websites
+access
+agencies
+asking
+assessment
+connect
+founder
+freelancers
+graphics
+images
+important
+lessons
+manages
+meets
+prepares
+proposals
+refused
+sample
+searches
+sense
+sessions
+setup
+solves
+sorts
+sums
+talked
+tasks
+undone
+wraps
+bookkeeping
+catalogues
+searching
+according
+adjusted
+aim
+amount
+announce
+art
+assume
+authorities
+authority
+available
+avenue
+basis
+beforehand
+besides
+bundled
+ca
+cdns
+clauses
+combine
+commission
+communicating
+complaint
+concerning
+confidential
+connects
+consent
+consumers
+contracting
+contractual
+controller
+controllership
+court
+creates
+deal
+differ
+digit
+dublin
+eea
+embed
+embeds
+ensure
+enter
+erasure
+eu
+european
+exercise
+extent
+facebook
+fan
+fields
+functioning
+gdpr
+give
+google
+governed
+habitual
+hash
+identifiers
+inaccurate
+inc
+informal
+input
+insofar
+interact
+interest
+interested
+interests
+ip
+ireland
+joint
+judgment
+justice
+legitimate
+limited
+llc
+loading
+lodge
+maps
+microsoft
+montgomery
+myself
+networks
+objection
+obligations
+operate
+operation
+outlive
+pairs
+particularly
+period
+pilot
+planned
+platforms
+player
+portability
+presentation
+presenting
+price
+prices
+processed
+processes
+protection
+provided
+provides
+purposes
+rectification
+referrer
+regarding
+related
+remedies
+reply
+requested
+requesting
+required
+residence
+restriction
+retention
+scope
+secure
+securely
+serpentine
+servers
+solely
+soon
+statutory
+storage
+street
+supervisory
+technically
+tracking
+transferred
+typefaces
+unless
+us
+usa
+versions
+videos
+# 29.11.2026, Reparatur-Runde
+catch
+digits
+reports
+separators
+swapped
+# 29.11.2026, Reparatur-Runde
+handing
+# 29.11.2026, Reparatur-Runde
+maker

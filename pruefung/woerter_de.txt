@@ -1283,7 +1283,7 @@ zählt
 überlebensängste
 
 # Neu am 05.09.2026 mit der Schwelle (/schwelle/): die zehn Gesetze des Hauses fuer
-# Menschen, deutsch, reiner Text. Jedes Wort einzeln gegengelesen (WA 163); die
+# Menschen, deutsch, reiner Text. Jedes Wort einzeln gegengelesen ; die
 # roemischen Zahlen I-X stehen als Gesetzesnummern auf der Seite.
 abgefragt
 anweisung
@@ -1452,10 +1452,10 @@ mag
 rechtstext
 schrieb
 voraussetzung
-# 2026-09-05 WA 163 — Geschäftsadresse kontakt@worldofdizzi.com (Impressum, Datenschutz, Vision)
+# 2026-09-05 — Geschäftsadresse kontakt@worldofdizzi.com (Impressum, Datenschutz, Vision)
 worldofdizzi
 
-# 2026-09-09 WA 172 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
+# 2026-09-09 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
 achse
 angefangen
 anhängsel
@@ -1795,7 +1795,7 @@ zähle
 śūnya
 ṣifr
 
-# 2026-09-09 WA 172 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
+# 2026-09-09 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
 anmelden
 ausliefert
 beratung
@@ -1807,13 +1807,13 @@ geholt
 internetseite
 verordnet
 
-# 2026-09-09 WA 172 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
+# 2026-09-09 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
 acht
 früher
 selberlesen
 vorlesen
 
-# 2026-09-09 WA 172 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
+# 2026-09-09 — /deckel/ + /deckel/kinder/ (Vokabular der zwei Seiten; jedes Wort vor der Aufnahme gelesen)
 anrufen
 drückt
 kannst
@@ -1822,7 +1822,7 @@ kummer
 nummer
 zuhören
 
-# 2026-09-10 WA 173 — /dank/ + README „Thanks“ (jedes Wort vor der Aufnahme gelesen)
+# 2026-09-10 — /dank/ + README „Thanks“ (jedes Wort vor der Aufnahme gelesen)
 arbeiten
 aussähe
 bauch
@@ -1872,7 +1872,7 @@ zusteht
 zweit
 übersieht
 
-# 2026-09-10 WA 173 — /dank/ + README „Thanks“ (jedes Wort vor der Aufnahme gelesen)
+# 2026-09-10 — /dank/ + README „Thanks“ (jedes Wort vor der Aufnahme gelesen)
 abspalten
 bedingungen
 einräumen
@@ -1893,7 +1893,7 @@ tastbar
 welten
 übergeordnete
 
-# 2026-10-08 WA 212 — Impressum Einzelunternehmen, Datenschutz Instagram-Profil, Auszugs-Sätze „aktueller Stand“ (jedes Wort vor der Aufnahme gelesen)
+# 2026-10-08 — Impressum Einzelunternehmen, Datenschutz Instagram-Profil, Auszugs-Sätze „aktueller Stand“ (jedes Wort vor der Aufnahme gelesen)
 aktuelle
 aktuellen
 angebots
@@ -2045,7 +2045,7 @@ würfels
 zugleich
 zurück
 
-# 2026-10-10 - eine Sprache je Besuch: die deutschen und englischen Zwillinge (Lane WS, WA 214) und die sichtbare Marke (EN)/(DE) (jedes Wort vor der Aufnahme gelesen)
+# 2026-10-10 - eine Sprache je Besuch: die deutschen und englischen Zwillinge und die sichtbare Marke (EN)/(DE) (jedes Wort vor der Aufnahme gelesen)
 abdeckt
 abend
 abfließen
@@ -2623,7 +2623,7 @@ zwilling
 übernommen
 überweisung
 
-# 2026-10-10 - eine Sprache je Besuch, Rest: /de/apps/, /de/zahlen/, /de/404.html und llms.txt (Lane WS, WA 214; jedes Wort vor der Aufnahme gelesen)
+# 2026-10-10 - eine Sprache je Besuch, Rest: /de/apps/, /de/zahlen/, /de/404.html und llms.txt (jedes Wort vor der Aufnahme gelesen)
 abbiegen
 abdecken
 abgabe
@@ -2935,3 +2935,90 @@ zählungen
 bahn
 geltungsbereich
 unendliche
+# 29.11.2026, Umbau der Website
+leistungen
+baukasten
+arbeite
+mache
+verlässlich
+betriebe
+erstgespräch
+gewünscht
+verlässliche
+richte
+ergebnisblatt
+klemmt
+liefen
+nachfragen
+prüfe
+kopie
+abgewiesen
+abläufe
+agenturen
+arbeitsprobe
+aufgaben
+aufträge
+auseinanderlaufenden
+baue
+bereitet
+bilder
+binde
+brauchen
+einrichte
+einrichtung
+fasst
+freigabeschritt
+gesperrt
+gesperrten
+grafikkarte
+greifen
+gründer
+kurzen
+löst
+modelle
+ordnet
+passe
+sehe
+selbständige
+sinnvoll
+sitzungen
+speichern
+spräche
+tue
+verwaltet
+webseiten
+weitergeht
+welches
+werke
+wichtiges
+womit
+zugriff
+zusammenarbeiten
+einzulesen
+festzulegen
+ordnen
+sammeln
+vorzubereiten
+wofür
+festhalten
+kataloge
+abzugleichen
+anlegt
+anzumelden
+führung
+geplant
+unternehmer
+verbraucher
+vereinbaren
+überleben
+# 29.11.2026, Reparatur-Runde
+kartentext
+maßgeblich
+sichtbaren
+vierstellige
+# 29.11.2026, Reparatur-Runde
+herauslösbar
+# 29.11.2026, Reparatur-Runde
+weiterzugeben
+# 29.11.2026, Reparatur-Runde
+einsatz

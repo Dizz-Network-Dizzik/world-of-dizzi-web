@@ -1,8 +1,9 @@
 <section class="hero klein">
   <div class="wrap">
     <p class="strich" role="presentation"></p>
-    <p class="kicker">The method</p>
-    <h1>How one person builds ten applications</h1>
+    <p class="kicker">How I work</p>
+    <h1>How one person builds all of this</h1>
+    <p class="dach">This is how I work in my own business, every day.</p>
     <p class="lede">Not by typing faster. By writing the rules down first, and then
       refusing to break them when it would be convenient.</p>
     <p class="hinweis mt-m"><b>In short</b><br>
@@ -27,7 +28,7 @@
         <p class="lang">Before there was an architecture there was a file of binding
           working rules, and every session since has had to honour it without being
           reminded. It is a short document. It is also the reason the system did not
-          drift apart while a single person built ten applications.</p>
+          drift apart while a single person built it.</p>
         <p class="lang">The most useful of those rules is the one about honesty,
           because it constrains the software and not just the author. A value that was
           never measured is reported as unmeasured. It never becomes a zero, and a zero
@@ -39,21 +40,19 @@
           <p>“Honest assessments. Motto: we find the best way together. Where there is
             doubt, say so openly — do not talk it up.”</p>
           <footer>docs/01_GRUNDGESETZE.md, Law 2 — translated from the German
-            original<a class="beleg" href="{{DATEI}}/docs/01_GRUNDGESETZE.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/01_GRUNDGESETZE.md</span></a></footer>
+            original</footer>
         </blockquote>
         <blockquote class="gesetz">
           <span class="lk">Law 4 · quality</span>
           <p>“Code quality is the highest law: structural, professional, functional,
             efficient, absolutely clean and comprehensible.”</p>
-          <footer>docs/01_GRUNDGESETZE.md, Law 4 — translated<a class="beleg" href="{{DATEI}}/docs/01_GRUNDGESETZE.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/01_GRUNDGESETZE.md</span></a></footer>
+          <footer>docs/01_GRUNDGESETZE.md, Law 4 — translated</footer>
         </blockquote>
       </div>
     </div>
     <p class="hinweis mt-s">The English sentence the repository README
       uses for the same rule: <b>“If a value was never measured, the system says so
-      instead of showing a zero.”</b> That rule governs this website too — which is why
-      there is <a href="/numbers/">a page stating how the figures this site leads with
-      were counted &#8594;</a></p>
+      instead of showing a zero.”</b> That rule governs this website too.</p>
   </div>
 </section>
 
@@ -62,7 +61,7 @@
     <p class="kicker">Chapter two</p>
     <h2 id="vertraege">Contracts before features</h2>
     <p class="dach">A feature is a thing you build once. A contract is a thing that
-      builds the next nine.</p>
+      builds every one after it.</p>
     <div class="raster mt-m">
       <div>
         <p class="lang">The app contract fixes what every application must answer:
@@ -70,8 +69,8 @@
           MCP tool server. Meet it and the dashboard picks the app up automatically; the
           assistant can reach it without a new integration.</p>
         <p class="lang">What makes it a contract rather than a wish is that it is
-          checked by machine. A conformance module runs inside the test suite of seven of
-          the ten, so an app that drifts fails its own build. The specification is
+          checked by machine. A conformance module runs inside the test suite of most of
+          the applications, so an app that drifts fails its own build. The specification is
           blunt about the hierarchy: where the prose and the code disagree, the code
           wins.</p>
       </div>
@@ -84,7 +83,7 @@ write the contract
   <b>&#8594;</b> its tests enforce the contract
   <b>&#8594;</b> appkit upgrades reach it for free</pre>
           <figcaption>Specified in <code>docs/16</code>, enforced by
-            <code>appkit/conformance.py</code>.<a class="beleg" href="{{DATEI}}/docs/16_APP_VERTRAG_SPEC.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/16_APP_VERTRAG_SPEC.md</span></a></figcaption>
+            <code>appkit/conformance.py</code>.</figcaption>
         </figure>
       </div>
     </div>
@@ -100,25 +99,23 @@ write the contract
         <p class="lang">Independent research is not an optional flourish here; it is
           Law 3 — deliberately at critical points, and regularly in between. The
           protocols are written down and kept: research waves for the network,
-          fundamental research and metric studies for the trading side, a strategy
-          catalogue that records what was rejected as well as what was adopted.</p>
+          fundamental research, and catalogues that record what was rejected as well as what was adopted.</p>
         <p class="lang">Keeping the rejected options is the part that pays off later.
           Six months on, the question is never “what did I choose?” — it is “did I
           already look at this, and why did I say no?”</p>
-        <p class="quellen"><a href="{{ORDNER}}/docs/recherche" rel="noopener">docs/recherche — the research protocols &#8599;</a></p>
       </div>
       <div>
         <blockquote class="gesetz">
           <span class="lk">Law 3 · research</span>
           <p>“Regular independent research — targeted at critical points and generally
             interleaved, so that a maximally optimised product emerges.”</p>
-          <footer>docs/01_GRUNDGESETZE.md, Law 3 — translated<a class="beleg" href="{{DATEI}}/docs/01_GRUNDGESETZE.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/01_GRUNDGESETZE.md</span></a></footer>
+          <footer>docs/01_GRUNDGESETZE.md, Law 3 — translated</footer>
         </blockquote>
         <blockquote class="gesetz">
           <span class="lk">Law 9 · no drift</span>
           <p>“There must never arise a state in which code, plan and documentation
             diverge; outdated references are actively removed on update.”</p>
-          <footer>docs/01_GRUNDGESETZE.md, Law 9 — translated<a class="beleg" href="{{DATEI}}/docs/01_GRUNDGESETZE.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/01_GRUNDGESETZE.md</span></a></footer>
+          <footer>docs/01_GRUNDGESETZE.md, Law 9 — translated</footer>
         </blockquote>
       </div>
     </div>
@@ -149,7 +146,7 @@ write the contract
           <p>“Model vigilance — three tiers: assistant tier, builder tier, architect
             tier. Work packages are graded in advance. Stay honest: no needless
             promotion, but no risky demotion either — when in doubt, one tier up.”</p>
-          <footer>docs/01_GRUNDGESETZE.md, Law 10 — translated and condensed<a class="beleg" href="{{DATEI}}/docs/01_GRUNDGESETZE.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/01_GRUNDGESETZE.md</span></a></footer>
+          <footer>docs/01_GRUNDGESETZE.md, Law 10 — translated and condensed</footer>
         </blockquote>
         <ul class="liste">
           <li><b>Assistant tier</b> — only for packages where a clean reference
@@ -183,13 +180,12 @@ write the contract
           is who picks it up.</p>
       </li>
       <li class="a-mag">
-        <h3>The lane is part of the record</h3>
+        <h3>The track is part of the record</h3>
         <p>Independent packages run at the same time, each in its own working tree on
           its own branch, so two builds never edit one checkout. That part is checkable
           rather than claimed: the contracts in the repository name the tree, the branch
           and the tier in their status header, so a document can be read back to the
-          lane that produced it.</p>
-        <p class="quellen"><a href="{{DATEI}}/docs/64_BANK_SYNC_VERTRAG.md" rel="noopener">A contract carrying its lane in the header &#8599;</a></p>
+          track that produced it.</p>
       </li>
       <li class="a-vio">
         <h3>Permission is given before the night, not during it</h3>
@@ -197,7 +193,6 @@ write the contract
           what has to stay green, what it must not touch, and what has to be on the
           table in the morning. The working rules fix the order — the plan is read back
           once, a human confirms, and only then does the machine work through alone.</p>
-        <p class="quellen"><a href="{{DATEI}}/docs/01_GRUNDGESETZE.md" rel="noopener">Law 7, the night shift &#8599;</a></p>
       </li>
       <li class="a-vio">
         <h3>Clean twice in a row, or it is not finished</h3>
@@ -219,15 +214,13 @@ write the contract
         <p>After a large package the rules require a full control round over everything,
           and before that round a systematic listing of what the systems now do — so the
           overview is read off the parts instead of taken from a summary of them.</p>
-        <p class="quellen"><a href="{{DATEI}}/docs/01_GRUNDGESETZE.md" rel="noopener">Law 1, the control rounds &#8599;</a></p>
       </li>
     </ol>
     <p class="dach mt-m">Three stops on this route used to link a worked example — a
       work package, its closing block, a hand-over sheet. Those files sat in the public
       extract until <b>6 August 2026</b>, when it was cut back to a curated set of
       documents. The examples are not in that set, so the links are gone rather than
-      pointing at nothing: <a href="/numbers/#dateien">what is published now, and what
-      was &#8594;</a></p>
+      pointing at nothing.</p>
     <p class="hinweis mt-l">This website was built the same way. It is a
       work package like any other: written up first, built in its own working tree,
       held to a gate of named scripts — and not called finished until that gate came
@@ -255,15 +248,15 @@ write the contract
         <blockquote class="gesetz">
           <span class="lk">Law · human gates</span>
           <p>“Nothing irreversible without a human. Money, publishing and deletion sit
-            behind explicit gates. The trading fleet proposes; a person decides.”</p>
-          <footer>Repository README, <em>Principles</em><a class="beleg" href="{{ORDNER}}#principles" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: the Principles section of the repository README</span></a></footer>
+            behind explicit gates.”</p>
+          <footer>Repository README, <em>Principles</em></footer>
         </blockquote>
         <blockquote class="gesetz">
           <span class="lk">Law 11 · calm before haste</span>
           <p>“When in doubt, check a second longer or think it over once more before
             acting. ‘Quickly, please’ never suspends care. The structure carries —
             not the hurry.”</p>
-          <footer>docs/01_GRUNDGESETZE.md, Law 11 — translated<a class="beleg" href="{{DATEI}}/docs/01_GRUNDGESETZE.md" rel="noopener"><span aria-hidden="true">&#8599;</span><span class="vh">Source: docs/01_GRUNDGESETZE.md</span></a></footer>
+          <footer>docs/01_GRUNDGESETZE.md, Law 11 — translated</footer>
         </blockquote>
       </div>
     </div>
@@ -285,7 +278,7 @@ write the contract
       </article>
       <article class="karte">
         <h3>appkit prevents drift</h3>
-        <p>One shared library instead of ten divergent copies. A security improvement
+        <p>One shared library instead of one divergent copy per application. A security improvement
           lands in every application that imports the library, in one commit.</p>
       </article>
       <article class="karte">
@@ -312,7 +305,6 @@ write the contract
     </div>
     <div class="knoepfe">
       <a class="knopf prim" href="/journey/">See the dated timeline <span class="pfeil" aria-hidden="true">&#8594;</span></a>
-      <a class="knopf" href="{{ORDNER}}/docs" rel="noopener">Read the documents <span class="pfeil" aria-hidden="true">&#8599;</span></a>
     </div>
   </div>
 </section>

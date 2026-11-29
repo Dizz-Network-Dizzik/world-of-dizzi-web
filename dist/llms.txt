@@ -1,16 +1,19 @@
 # the world of dizzi
 
-> One person, ten local-first applications, one shared architecture - a
-> personal AI network. A curated set of documents is public; the code is not.
+> Dependable AI agents. With rules, checks and memory.
+> AI agents made to measure, local where you want it. A curated set of
+> documents is public; the code is not.
 
 ## Start here
+- [Services](https://worldofdizzi.com/services/): a first conversation, a one-day pilot, the AI agent kit set up in your business, and care; also software and websites to order
+- [How I work](https://worldofdizzi.com/method/): written laws, contracts, AI build-chat orchestration
+- [Proof](https://worldofdizzi.com/proof/): my own applications, each in one sentence, and the pages behind them
+- [Stance](https://worldofdizzi.com/stance/): my own part of the house, not part of the offer
 - [The system](https://worldofdizzi.com/system/): architecture, the app contract, shared core library
-- [The ten applications](https://worldofdizzi.com/apps/): what each app does, and what is published
-- [The system map](https://worldofdizzi.com/mini-karte/): the whole system on one page - the ring around the core, the five layers, the ten applications and their ports - in German; English twin at https://worldofdizzi.com/system-map/
-- [The method](https://worldofdizzi.com/method/): written laws, contracts, AI build-chat orchestration
-- [The numbers](https://worldofdizzi.com/numbers/): the six headline figures, each with its method
+- [The applications](https://worldofdizzi.com/apps/): what each app was built for, and what is published
+- [The system map](https://worldofdizzi.com/mini-karte/): the whole system on one page - the ring around the core, the five layers and the applications - in German; English twin at https://worldofdizzi.com/system-map/
 - [Journey](https://worldofdizzi.com/journey/): dated milestones since June 2026
-- [From project to company](https://worldofdizzi.com/vision/): status, why it scales, what I am opening
+- [From project to company](https://worldofdizzi.com/vision/): status, how it is built, where it is heading
 - [About & contact](https://worldofdizzi.com/about/): who builds this, and how to reach me
 - [Balance](https://worldofdizzi.com/balance/): the essence of the house, quoted word for word - in German
 - [The threshold](https://worldofdizzi.com/schwelle/): the ten laws of the house for people, without a name - in German
@@ -20,22 +23,12 @@
 - [DizzCube](https://worldofdizzi.com/dizzcube/): a game from this house - what it is and how it is played; German twin at https://worldofdizzi.com/de/dizzcube/
 
 ## Source
-- [The published documents](https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web/tree/main/snapshot): 38 documents - the network laws and
-  contracts plus one README per application. The code extract that stood here
-  until 6 August 2026 is no longer part of the current tree
-- [This site's own source](https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web): the build script behind the figure in every footer
+- [This site's own source](https://github.com/Dizz-Network-Dizzik/world-of-dizzi-web): the build script of this site
 - [DizzCube, the game itself](https://worldofdizzi.com/dizzcube/play/): one self-contained file with its own script; once loaded it opens no connection and stores nothing
 
 ## Notes
-- Status: independent project, pre-incorporation. No revenue yet. Since 4 August
-  2026 a small part of the fleet trades with my own money, on my own account; no
-  outside capital, no offer to anyone. Public since 23 July 2026; cut back to a
-  document set on 6 August 2026.
-- The six figures this site leads with are listed at https://worldofdizzi.com/numbers/ with the
-  method that produced each one and the date it was measured. Three of them
-  cannot be checked against the current tree: the commit count is private and stated
-  as a floor for that reason, and the two code figures were measured against the
-  extract that left the current tree on 6 August 2026. Each says so in its own entry.
+- Status: sole proprietorship since 1 October 2026. Public since 23 July 2026;
+  cut back to a document set on 6 August 2026.
 - German entry page: https://worldofdizzi.com/de/. Most pages have a twin in the other language; each
   names it in the hreflang links of its head, and the language switch on the page
   leads there. The legal pages are authoritative in German; an English translation of the

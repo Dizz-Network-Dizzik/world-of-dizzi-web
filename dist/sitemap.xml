@@ -8,6 +8,42 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://worldofdizzi.com/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/leistungen/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://worldofdizzi.com/de/leistungen/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/leistungen/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/services/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://worldofdizzi.com/proof/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/proof/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/nachweis/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://worldofdizzi.com/de/nachweis/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/nachweis/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/proof/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://worldofdizzi.com/de/haltung/</loc>
+    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/haltung/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/stance/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://worldofdizzi.com/stance/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/stance/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/haltung/"/>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://worldofdizzi.com/system/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/system/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/system/"/>
@@ -17,12 +53,6 @@
     <loc>https://worldofdizzi.com/apps/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/apps/"/>
     <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/apps/"/>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://worldofdizzi.com/numbers/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/numbers/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/zahlen/"/>
     <priority>0.8</priority>
   </url>
   <url>
@@ -59,18 +89,6 @@
     <loc>https://worldofdizzi.com/de/dizzcube/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/dizzcube/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/dizzcube/"/>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://worldofdizzi.com/travel/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/travel/"/>
-    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/reise/"/>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://worldofdizzi.com/de/reise/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/reise/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/travel/"/>
     <priority>0.8</priority>
   </url>
   <url>
@@ -153,12 +171,6 @@
     <loc>https://worldofdizzi.com/de/apps/</loc>
     <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/apps/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/apps/"/>
-    <priority>0.8</priority>
-  </url>
-  <url>
-    <loc>https://worldofdizzi.com/de/zahlen/</loc>
-    <xhtml:link rel="alternate" hreflang="de" href="https://worldofdizzi.com/de/zahlen/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://worldofdizzi.com/numbers/"/>
     <priority>0.8</priority>
   </url>
   <url>

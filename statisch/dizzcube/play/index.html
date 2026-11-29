@@ -200,7 +200,7 @@
   .rankline{margin-top:10px;font-size:12px;color:var(--gold);letter-spacing:.12em;min-height:16px}
   .tbl td.mode-cell{white-space:nowrap}
 
-  /* lane KC: one-line lead, level dots, coach, colour match, profile, history trend, toasts */
+  /* one-line lead, level dots, coach, colour match, profile, history trend, toasts */
   .lead{margin:12px auto 0;max-width:440px;font-size:13px;line-height:1.55;color:var(--ink-soft);letter-spacing:.02em}
   .dcard .lvdots{float:right;display:flex;gap:3px;margin-top:5px}
   .dcard .lvdots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.12)}
@@ -268,7 +268,7 @@
     body,h1,.ringwrap.urgent{animation:none}
     #aura i,.count{transition:none}
   }
-  /* ---------- Lane KB (WA 212): phone board, touch, safe area, focus ---------- */
+  /* ---------- phone board, touch, safe area, focus ---------- */
   #left{left:env(safe-area-inset-left,0px);top:env(safe-area-inset-top,0px)}
   #right{right:env(safe-area-inset-right,0px);top:env(safe-area-inset-top,0px)}
   #mid{top:env(safe-area-inset-top,0px)}
@@ -303,7 +303,7 @@
   @media (max-width:640px),(pointer:coarse) and (max-height:500px){
     .lbl,.gostats .l,.tbl th,.dcard .tr b,.modes small{font-size:11px}
   }
-  /* ---------- Lane KJ (WA 212): joker field, joker panel, step 5 ---------- */
+  /* ---------- joker field, joker panel, step 5 ---------- */
   #jokerBtn{display:none;pointer-events:auto;text-align:left;min-width:56px;min-height:44px;padding:0 12px 0 0;border-radius:10px}
   #jokerBtn.show{display:block}
   #jokerBtn .lbl,#jokerBtn .val{display:block}
@@ -328,16 +328,16 @@
   @media (min-width:600px){.step.s4{grid-column:1/-1}}
   @media (max-width:420px){.jtiles{max-width:210px}}
   @media (prefers-reduced-motion:reduce){#jokerPick,#jokerPick.hidden{transition:none}}
-  /* ---------- Lane KN (WA 212): the hard drop lands with weight; only the board view moves, the HUD stays still ---------- */
+  /* ---------- the hard drop lands with weight; only the board view moves, the HUD stays still ---------- */
   #view.thud{animation:thud .12s ease-out}
   @keyframes thud{0%{transform:translateY(0)}38%{transform:translateY(var(--thud,2.4px))}72%{transform:translateY(calc(var(--thud,2.4px) * -0.15))}100%{transform:translateY(0)}}
   @media (prefers-reduced-motion:reduce){#view.thud{animation:none}}
-  /* ---------- v3 lane HG (WA 212): the colour symbols switch ---------- */
+  /* ---------- v3: the colour symbols switch ---------- */
   .seg{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;flex:none}
   .seg button{font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink-dim);padding:0 11px;min-height:36px;min-width:44px}
   .seg button.on{color:var(--ink);background:rgba(58,214,199,.18)}
   .seg button:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
-  /* ---------- web edition (lane KD, WA 213): legal notice and privacy on the menu card, tap-sized;
+  /* ---------- web edition: legal notice and privacy on the menu card, tap-sized;
      the card is a menu, never over the board in play ---------- */
   .legal{display:flex;justify-content:flex-end;gap:2px;margin:-10px -8px 4px 0}
   .legal a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 10px;
@@ -346,7 +346,7 @@
   .legal a:hover{color:var(--ink)}
   .legal a:focus-visible{outline:2px solid var(--teal);outline-offset:-2px}
   .nojs{position:fixed;left:16px;right:16px;bottom:16px;z-index:9;text-align:center;font-size:14px;line-height:1.5;color:var(--ink)}
-  /* v3.1 lane SK: the score card; its preview is a visible canvas */
+  /* v3.1: the score card; its preview is a visible canvas */
   #skScreen{z-index:6}#skScreen .card{max-width:500px;padding:14px 14px 16px}#skScreen h3{margin:0 0 10px;text-align:center}
   #skCard{display:block;max-width:100%;max-height:calc(100vh - 210px);max-height:calc(100dvh - 210px);margin:0 auto;border-radius:14px;border:1px solid var(--line)}
   #skScreen .btnrow{margin-top:14px}#skSay{min-height:14px;margin-top:4px}
@@ -406,7 +406,7 @@
 <!-- ---------- MENU ---------- -->
 <div class="overlay" id="menu">
   <div class="card wide">
-    <nav class="legal" aria-label="Legal notice and privacy"><a href="/impressum/">Impressum</a><a href="/datenschutz/">Privacy</a></nav>
+    <nav class="legal" aria-label="Legal notice and privacy"><a href="/impressum/">Impressum</a><a href="/privacy/">Privacy</a></nav>
     <h1>DizzCube</h1>
     <div class="sub">fall in 2D · think in 3D</div>
     <p class="lead">Turn the cube, pick a side, drop the piece. Match the side's colour to score more.</p>
@@ -531,7 +531,7 @@
   </div>
 </div>
 
-<!-- ---------- SCORE CARD (v3.1 lane SK): drawn on this device, passed on only by the player ---------- -->
+<!-- ---------- SCORE CARD (v3.1): drawn on this device, passed on only by the player ---------- -->
 <div class="overlay hidden" id="skScreen" role="dialog" aria-modal="true" aria-labelledby="skTitle">
   <div class="card">
     <h3 id="skTitle">Score card</h3>
@@ -617,7 +617,7 @@ function loadStore() {
       if (typeof s.haptics === "boolean") settings.haptics = s.haptics;
       if (typeof s.hints === "boolean") settings.hints = s.hints;
       if (typeof s.tut === "boolean") settings.tut = s.tut;
-      if (s.symbols === "on" || s.symbols === "off") settings.symbols = s.symbols;   // v3 lane HG
+      if (s.symbols === "on" || s.symbols === "off") settings.symbols = s.symbols;   // v3
       /* v2.6 keeps the level as an id; an older number maps onto the new ladder (0 = Apprentice, now Journeyman) */
       var sl = typeof s.lvl === "string" ? s.lvl : (typeof s.diff === "number" ? LEGACY[s.diff] : "");
       if (sl === "apprentice") sl = "journeyman";
@@ -633,7 +633,7 @@ function loadStore() {
     var h = JSON.parse(memGet(HKEY) || "null");
     if (h && typeof h === "object") for (var k in h) {
       var hk = (String(parseInt(k, 10)) === k && LEGACY[+k]) ? LEGACY[+k] : k;   // old keys were numbers
-      if (Array.isArray(h[k])) hist[hk] = histTrim((hist[hk] || []).concat(h[k].filter(histOk)));   // v3 lane HG: { ci, sides }, 30 per category
+      if (Array.isArray(h[k])) hist[hk] = histTrim((hist[hk] || []).concat(h[k].filter(histOk)));   // v3: { ci, sides }, 30 per category
     }
   } catch (e) { hist = {}; }
   if (settings.tut === null) settings.tut = board.length > 0;   // played before the coach existed: no coach
@@ -650,9 +650,9 @@ function cleanName(s) {
 function pad2(n) { return (n < 10 ? "0" : "") + n; }
 function todayKey() { var d = new Date(); return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
 
-/* ---------- history, daily best, rank line, coach (lane KC) ------ */
+/* ---------- history, daily best, rank line, coach ------ */
 
-/* v3 lane HG: a history entry is { ci, sides }; an old plain number is a four-sided game. Each category keeps its last 30. */
+/* v3: a history entry is { ci, sides }; an old plain number is a four-sided game. Each category keeps its last 30. */
 function histOk(x) { return typeof x === "number" || (!!x && typeof x.ci === "number"); }
 function histSides(x) { return typeof x === "number" ? 4 : (x.sides === 6 ? 6 : 4); }
 function histCi(x) { return typeof x === "number" ? x : x.ci; }
@@ -666,7 +666,7 @@ function pushHistory(d, ci, sides) {
   try { memSet(HKEY, JSON.stringify(hist)); } catch (e) { storageOk = false; }
 }
 /* the trend comes from the history ring, never from the score list: the list keeps only the peaks.
-   v3 lane HG: only the games of one category, the one in the menu or the one just played */
+   v3: only the games of one category, the one in the menu or the one just played */
 function trendHtml(d, sides) {
   var s = sides || catSides(), all = hist[d] || [], a = [], i;
   for (i = 0; i < all.length; i++) if (histSides(all[i]) === s) a.push(histCi(all[i]));
@@ -973,7 +973,7 @@ function baseScale() { return Math.min(W, H) / 17.6; }
 /* on a tall phone the width rules: there the board takes ~42% of the height
    and sits lower, between the HUD and the thumb bar */
 function portrait() { return H > W * 1.25; }
-/* v3.1 lane SZ (variant B): on a landscape screen taller than 500 px the drop view keeps the spawn rows (the piece rests
+/* v3.1 (variant B): on a landscape screen taller than 500 px the drop view keeps the spawn rows (the piece rests
    there first; their top edge sits up to 8.8 cells above the look point, 9.3 when six sides are played) SZ_TOP px below
    the top edge (the HUD band, about 78 px, plus air) and the board SZ_BOT px above the bottom edge (the key line). Board
    and spawn rows are centred together in that band: the board sits a little lower and stays as large as it can.
@@ -1013,7 +1013,7 @@ function setupCamera() {
   camPos[1] = cam.lookY + dy * cam.dist;
   camPos[2] = dz * cam.dist;
   var fx = -dx, fy = -dy, fz = -dz;                   // forward
-  /* v3 (lane HB): closed basis, no cross product with world up, so it stays whole at +-90 degrees
+  /* v3: closed basis, no cross product with world up, so it stays whole at +-90 degrees
      (straight onto the lid or the floor). For |pitch| < pi/2 these are the same vectors as before. */
   AX[0] = cy; AX[1] = 0; AX[2] = -sy;                 // right
   AY[0] = -sp * sy; AY[1] = cp; AY[2] = -sp * cy;     // up = right x forward
@@ -1097,13 +1097,13 @@ function updateCam(dt) {
       if (Math.abs(settle.dist - cam.dist) < 0.02) { cam.dist = settle.dist; cam.lookY = settle.lookY; settle.on = false; }
     }
   }
-  /* v3 (lane HB): the orbit limit is 1.30.
+  /* v3: the orbit limit is 1.30.
      It holds only while no flight runs and only in orbit, title and over: a flight is never cut. */
   if (camAnim.dur === 0 && (phase === "orbit" || phase === "title" || phase === "over")) {
     var pm = pitchMax();
     if (cam.pitch > pm) { cam.pitch = pm; if (spinPitch > 0) spinPitch = 0; }
     if (cam.pitch < -pm) { cam.pitch = -pm; if (spinPitch < 0) spinPitch = 0; }
-  } else if (cam.pitch > Math.PI / 2) cam.pitch = Math.PI / 2;   // v3 M3 (lane HC): drop phases and flights stop at +-pi/2
+  } else if (cam.pitch > Math.PI / 2) cam.pitch = Math.PI / 2;   // v3 M3: drop phases and flights stop at +-pi/2
   else if (cam.pitch < -Math.PI / 2) cam.pitch = -Math.PI / 2;
 }
 function pitchMax() { return 1.30; }
@@ -1433,7 +1433,7 @@ function endGame() {
   trimBoard();
   saveBoard();
   var rank = rankOf(entry);
-  pushHistory(DIFF.id, pr.ci, SIDES);           // v3 lane HG: the history knows its category
+  pushHistory(DIFF.id, pr.ci, SIDES);           // v3: the history knows its category
   scoreView = DIFF.id;                          // the score tab opens on the level just played
 
   document.getElementById("overWhy").textContent = overReason || "There was no room left on the side you chose.";
@@ -1747,11 +1747,11 @@ function drawVoxel(x, y, z, ci, h, tint, alpha, fog, mask) {
       ctx.stroke();
     }
   }
-  if (symF >= 0) symVox(x, y, z, h, mask, ci, false);   // v3 lane HG: the falling piece
+  if (symF >= 0) symVox(x, y, z, h, mask, ci, false);   // v3: the falling piece
   if (alpha !== 1) ctx.globalAlpha = 1;
 }
 
-/* v3 lane HA: drawVoxel with a colour per face, read from VIEW_COL at offset cb.
+/* v3: drawVoxel with a colour per face, read from VIEW_COL at offset cb.
    With one colour on all faces this draws exactly what drawVoxel draws.
    The falling piece keeps drawVoxel. */
 function drawVoxelF(x, y, z, cb, h, tint, alpha, fog, mask) {
@@ -1797,7 +1797,7 @@ function drawVoxelF(x, y, z, cb, h, tint, alpha, fog, mask) {
       ctx.stroke();
     }
   }
-  if (symF >= 0) symCell(x, y, z, h, mask, cb);   // v3 lane HG: a cell of the board in play
+  if (symF >= 0) symCell(x, y, z, h, mask, cb);   // v3: a cell of the board in play
   if (alpha !== 1) ctx.globalAlpha = 1;
 }
 
@@ -1823,10 +1823,10 @@ function drawWireVoxel(x, y, z, ci, h) {
     ctx.closePath();
     ctx.stroke();
   }
-  if (symF >= 0) symVox(x, y, z, h, 0, ci, true);    // v3 lane HG: the ghost, faint
+  if (symF >= 0) symVox(x, y, z, h, 0, ci, true);    // v3: the ghost, faint
 }
 
-/* ---------- v3 lane HG: colour symbols, a second channel for colour-blind play (shapes: lane HE, regie note WA 212) ----------
+/* ---------- v3: colour symbols, a second channel for colour-blind play ----------
    coral triangle · gold dot · teal square · violet diamond · pearl ring · azure bar · slate two strokes.
    Units of r (0.32 x the shorter projected edge, none below a 16 px edge), centre (0,0), y down. Ink: light on violet,
    azure and slate, dark on coral, gold, teal and pearl. The ghost carries a faint one.
@@ -2043,7 +2043,7 @@ function faceOutline(f, colorCss, width, glow) {
   ctx.lineJoin = "miter";
 }
 
-/* Lane KN: the seam. Column 0 and column 9 of a side belong to its neighbours too, so a thin line in
+/* The seam. Column 0 and column 9 of a side belong to its neighbours too, so a thin line in
    the neighbour's colour runs just outside that edge (left = the side before, right = the side after).
    The line sits off the corner along the face normal and the face axis alike: in the drop it reads as
    a line beside the board, in the orbit as a line along the shared corner. One path per side, no blur. */
@@ -2062,7 +2062,7 @@ function drawSeams(f, a) {
   ctx.globalAlpha = 1;
 }
 
-/* Lane KN: the pure vein. A row of the side in play with 6 or more cells, all in the side's own colour
+/* The pure vein. A row of the side in play with 6 or more cells, all in the side's own colour
    and none foreign, gets a faint breathing line in that colour on the board plane, under the cells, so
    it shows in the slots still open. Checked only when the grid changes (one flag per row), drawn only
    where hints are on. Reduced motion: still, alpha 0.25. One path per row. */
@@ -2216,7 +2216,7 @@ function drawClearLine(face, row, ct) {          // the v2.6 wall cut, word for 
 
 /* ---------- render ------------------------------------------------ */
 
-/* ---- v3 lane HA: the derived view ----------------------------------
+/* ---- v3: the derived view ----------------------------------
    The walls (grid, the ring) turn into the voxels that are drawn; rebuilt when the stack changes.
    VIEW_OCC   the voxel holds a cell (painter sort, neighbour mask)
    VIEW_COL   colour per voxel face, FNORM order +X -X +Y -Y +Z -Z
@@ -2235,7 +2235,7 @@ var killVox = new Uint8Array(1000);               // voxels of the rows being cl
    Sorting 400 voxels every frame is the one thing that costs real time
    here, and the order only changes when the camera turns or the stack
    changes. Both are tracked, so most frames just replay the last order. */
-var order = new Int32Array(1000);                 // v3 lane HA: keys are voxel indices
+var order = new Int32Array(1000);                 // v3: keys are voxel indices
 var depthBuf = new Float64Array(1000);
 var idxTmp = [];
 var orderLen = 0;
@@ -2254,7 +2254,7 @@ function ensureOrder() {
   sortCam.dist = cam.dist; sortCam.lookY = cam.lookY;
   sortGrid = gridVersion;
   idxTmp.length = 0;
-  for (var k0 = 0; k0 < VIEW_N; k0++) {          // v3 lane HA: every voxel of the view, walls first in the v2.6 order
+  for (var k0 = 0; k0 < VIEW_N; k0++) {          // v3: every voxel of the view, walls first in the v2.6 order
     var i = VIEW_LIST[k0];
     var x = ((i / 100) | 0) - 4.5 - camPos[0], y = (((i / 10) | 0) % 10) - 4.5 - camPos[1], z = (i % 10) - 4.5 - camPos[2];
     depthBuf[i] = x * AZ[0] + y * AZ[1] + z * AZ[2];
@@ -2285,7 +2285,7 @@ function neighbourMask(ix, iy, iz) {
   return m;
 }
 
-/* v3 lane HA: wall slots in the v2.6 push order, so the cube sorts and draws exactly as before;
+/* v3: wall slots in the v2.6 push order, so the cube sorts and draws exactly as before;
    a wall cell keeps one colour on all six faces. */
 function buildView() {
   var row, r, i, v, k, b, w;
@@ -2306,7 +2306,7 @@ function buildView() {
   }
 }
 
-/* v3 lane HA: the voxels of the rows being cleared (wall rows are level) */
+/* v3: the voxels of the rows being cleared (wall rows are level) */
 function buildKill() {
   var i, c, r;
   killVox.fill(0);
@@ -2327,11 +2327,11 @@ function ensureOcc() {
 
 /* one pass over the cached order; want = 1 draws only the active board,
    want = 0 only everything behind it, want = -1 draws the lot in order.
-   v3 lane HA: the order holds voxels. A voxel is on the active board when it lies in
+   v3: the order holds voxels. A voxel is on the active board when it lies in
    that plane AND holds a slot of that board; kill marks the voxels being cleared. */
 function drawCells(want, fog, ct, kill) {
   var k, idx, ix, iy, iz, wi, pl;
-  symSet(want === 1);                             // v3 lane HG: symbols only on the board in play
+  symSet(want === 1);                             // v3: symbols only on the board in play
   for (k = 0; k < orderLen; k++) {
     idx = order[k];
     if (!VIEW_OCC[idx]) continue;
@@ -2385,7 +2385,7 @@ function render() {
   drawHull(false, hullK);
 
   var killMap = null;
-  if (phase === "clear") { buildKill(); killMap = killVox; }   // v3 lane HA: voxels, not rows
+  if (phase === "clear") { buildKill(); killMap = killVox; }   // v3: voxels, not rows
   var ct = phase === "clear" ? Math.min(1, clearT / CLEAR_DUR) : 0;
 
   /* Once the camera is nearly head on, the active side is the frontmost
@@ -2420,7 +2420,7 @@ function render() {
       while (j >= 0 && pieceD[pieceOrd[j]] < pieceD[key]) { pieceOrd[j + 1] = pieceOrd[j]; j--; }
       pieceOrd[j + 1] = key;
     }
-    symSet(true);                               // v3 lane HG: the falling piece and its ghost carry the symbol too
+    symSet(true);                               // v3: the falling piece and its ghost carry the symbol too
     for (i = 0; i < nc; i++) {
       var o = pieceOrd[i];
       if (pieceD[o] < 0.5) continue;
@@ -2456,12 +2456,12 @@ function render() {
     faceOutline(activeFace, COLORS[activeFace].css, 1.8, 16);
     ctx.globalAlpha = 1;
   }
-  /* Lane KN: the shared edges, faint at the aimed side in the orbit, clearer beside the board in the drop */
+  /* The shared edges, faint at the aimed side in the orbit, clearer beside the board in the drop */
   if (focus < 0.995) drawSeams(selFace, 0.30 * (1 - focus));
   if (focus > 0.5) drawSeams(activeFace, 0.55 * (focus - 0.5) * 2);
 }
 
-/* v3 lane HA: plane test on a voxel index (x*100 + y*10 + z); edges and corners belong to each of their sides */
+/* v3: plane test on a voxel index (x*100 + y*10 + z); edges and corners belong to each of their sides */
 function isOnFace(vox, face) {
   switch (face) {
     case 0: return vox % 10 === 0;                  // NORTH  z = 0
@@ -2568,7 +2568,7 @@ function drawPiece(cvs, def, pad, size) {
   var bw = maxc - minc + 1, bh = maxr - minr + 1;
   var cell = Math.floor(Math.min((wcss - pad * 2) / bw, (wcss - pad * 2) / bh));
   var ox = (wcss - bw * cell) / 2, oy = (wcss - bh * cell) / 2;
-  var c = COLORS[def.color].rgb, sym = symOn() && cell - 2 >= 16 && jkCvs.indexOf(cvs) < 0;   // v3 lane HG: previews yes, joker tiles no
+  var c = COLORS[def.color].rgb, sym = symOn() && cell - 2 >= 16 && jkCvs.indexOf(cvs) < 0;   // v3: previews yes, joker tiles no
   for (i = minr; i <= maxr; i++) for (j = minc; j <= maxc; j++) {
     if (!m[i][j]) continue;
     var x = ox + (j - minc) * cell, y = oy + (i - minr) * cell;
@@ -2669,7 +2669,7 @@ function updateHud() {
   }
 }
 
-/* ---------- joker (lane KJ, v2.6) --------------------------------- */
+/* ---------- joker (v2.6) --------------------------------- */
 /* Every DIFF.joker locked pieces earn one. In the orbit it stops the ring and lets you pick the
    shape of the coming piece, in the colour it already has. The bag is never touched, so the daily
    cube deals the same order to everyone. Unused jokers stay for the rest of the game. */
@@ -2824,7 +2824,7 @@ function focusEl(id) {
   var el = document.getElementById(id); if (!el) return;
   try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} }
 }
-/* v3 lane HG: colour symbols, "on" · "off"; the previews repaint at once */
+/* v3: colour symbols, "on" · "off"; the previews repaint at once */
 function setSymbols(v) {
   if (v !== "on" && v !== "off") return false;
   settings.symbols = v; saveSettings(); syncSym(); paintPreviews();
@@ -2937,7 +2937,7 @@ function wireMenu() {
     });
   }
   wireSwitch("swSound", "sound"); wireSwitch("swHaptic", "haptics"); wireSwitch("swHints", "hints");
-  wireSym();                                    // v3 lane HG
+  wireSym();                                    // v3
 
   document.getElementById("pausebtn").addEventListener("click", function () { togglePause(); });
   document.getElementById("resumeBtn").addEventListener("click", function () { togglePause(false); });
@@ -3026,7 +3026,7 @@ function onKeyUp(e) {
 window.addEventListener("keydown", onKeyDown, { passive: false });
 window.addEventListener("keyup", onKeyUp);
 
-/* Lane KN: the hard drop lands with weight. The board view (#view only, the HUD stays still) dips by up
+/* The hard drop lands with weight. The board view (#view only, the HUD stays still) dips by up
    to 2.4 px (1.6 px on touch), deeper the further the piece fell, and springs back within 0.12 s: a CSS
    keyframe on the class .thud, removed on animationend. Off under prefers-reduced-motion. No extra drawing. */
 var thudAt = 0;
@@ -3156,7 +3156,7 @@ resize();
 paintPreviews();
 requestAnimationFrame(frame);
 
-/* ---------- v3.1 lane SK: the score card, drawn on this device; shared only by the player (share sheet, else a
+/* ---------- v3.1: the score card, drawn on this device; shared only by the player (share sheet, else a
    short-lived blob link). Nothing is kept, nothing is sent. */
 var SK_URL = "worldofdizzi.com/dizzcube", skScreen = document.getElementById("skScreen"), skCv = document.getElementById("skCard"),
   skGoBtn = document.getElementById("skGo"), skCloseBtn = document.getElementById("skClose"), skOpenNow = false, skUrls = [], skFields = [];
@@ -3299,7 +3299,7 @@ window.DIZZCUBE = {
   get hold() { return holdT; },
   setHold: function (s) { SPAWN_HOLD = Math.max(0, +s || 0); },
   cellWorld: function (f, c, r) { var o = [0, 0, 0]; cellWorld(f, c, r, o); return o; },
-  /* lane HA hooks: the derived view, a test camera, quiet pulses, a voxel on screen (CSS px) */
+  /* hooks: the derived view, a test camera, quiet pulses, a voxel on screen (CSS px) */
   view: function () { ensureOcc(); return { occ: VIEW_OCC, col: VIEW_COL, pulse: VIEW_PULSE, n: VIEW_N }; },
   camSet: function (o) { stopFly(); if (o.yaw !== undefined) cam.yaw = o.yaw; if (o.pitch !== undefined) cam.pitch = o.pitch; if (o.dist) cam.dist = o.dist; },
   calm: function () { pulse.fill(0); },
@@ -3310,12 +3310,12 @@ window.DIZZCUBE = {
   get stats() { return st; },
   get board() { return board; },
   get piecesLocked() { return piecesLocked; },
-  /* lane KJ hooks: the ring, the joker */
+  /* hooks: the ring, the joker */
   get orbitLeft() { return orbitLeft; },
   get jokerOpen() { return jokerOpen; },
   joker: function () { return openJoker(); },
   pickJoker: function (t) { return useJoker(t); },
-  /* Lane KB hooks: camera, held keys, sound, the active board on screen */
+  /* Hooks: camera, held keys, sound, the active board on screen */
   get cam() { return { dist: cam.dist, zoom: cam.zoom, pitch: cam.pitch, yaw: cam.yaw, lookY: cam.lookY, flying: camAnim.dur > 0, settling: settle.on }; },
   get held() { return held; },
   get sound() { return settings.sound; },
@@ -3338,7 +3338,7 @@ window.DIZZCUBE = {
     return r;
   },
   glass: function (on) { glassOn = !!on; },
-  /* Lane KN: cost of seam + vein in ms per draw at the current view; scanDraw empties the row cache each time */
+  /* Cost of seam + vein in ms per draw at the current view; scanDraw empties the row cache each time */
   knCost: function (n) {
     n = n || 400; setupCamera();
     var i, t0 = performance.now();
@@ -3366,7 +3366,7 @@ window.DIZZCUBE = {
   dropOn: function (f) { if (phase !== "orbit") return false; window.DIZZCUBE.lookAt(f); commitFace(); return true; },
   get ghost() { return piece ? ghostRow() : null; },
   lookAt: function (f) { stopFly(); cam.yaw = FACES[f].yaw; cam.pitch = 0.35; selFace = pickFace(); },
-  /* v3 lane HB hook: camera basis (optionally at a given yaw / pitch, no clamp) */
+  /* v3 hook: camera basis (optionally at a given yaw / pitch, no clamp) */
   camBasis: function (yaw, pitch) { if (yaw !== undefined) { stopFly(); cam.yaw = yaw; cam.pitch = pitch; } setupCamera(); return { AX: AX.slice(), AY: AY.slice(), AZ: AZ.slice() }; },
   sim: function (on) { simMode = !!on; },
   advance: function (sec) { var s = 0; while (s < sec) { update(1 / 120); s += 1 / 120; } },
@@ -3380,14 +3380,14 @@ window.DIZZCUBE = {
   pause: togglePause,
   menu: toMenu,
   start: startGame,
-  /* lane HD hook (v3 M5): seed of the running game */
+  /* hook (v3 M5): seed of the running game */
   get seed() { return runSeed; },
-  /* lane HF hooks (v3 M4): the active board of a test lock, the lock itself */
+  /* hooks (v3 M4): the active board of a test lock, the lock itself */
   setActive: function (f) { activeFace = f | 0; },
   afterLock: function () { afterLock(); return phase; },
   setLocked: function (n) { piecesLocked = n | 0; },
   get overReason() { return overReason; },
-  /* lane HG hooks (v3 M6): colour symbols, the aura, a sound, the side notes */
+  /* hooks (v3 M6): colour symbols, the aura, a sound, the side notes */
   get symbols() { return settings.symbols || "off"; },
   set symbols(v) { setSymbols(v); },
   symOn: function () { return symOn(); },
