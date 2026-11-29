@@ -256,6 +256,9 @@ section+section,section+.band,.band+section,.band+.band{border-top:1px solid var
 
 .karten{display:grid;gap:16px;
   grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+/* four cards read as two rows of two, never three and one */
+.karten.vier{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:620px){.karten.vier{grid-template-columns:1fr}}
 .karte{padding:22px 20px;border:1px solid var(--line);border-radius:var(--rad);
   background:var(--flaeche);box-shadow:var(--schatten);
   transition:border-color var(--ueb),box-shadow var(--ueb)}
@@ -1679,7 +1682,7 @@ h2.wl-zeile-t{margin:40px 0 14px;font-size:clamp(17px,1.8vw,20px);
   .wl-start .band-spiel>p{font-size:15px;line-height:1.5}
   .wl-start .band-spiel .knoepfe{margin-top:12px;gap:10px}
   .wl-start h1{margin-top:22px;max-width:none}
-  .wl-start .lede{margin:10px 0 0;font-size:16px;line-height:1.5}
+  .wl-start .lede{margin:12px 0 14px;font-size:16px;line-height:1.5}
   .wl-start .wrap>.knoepfe{margin-top:14px}
   .wl-welle{height:22px;margin-top:-4px}
 

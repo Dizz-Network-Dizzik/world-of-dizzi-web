@@ -94,7 +94,7 @@ version applies. The page that explained how the site's figures were counted is
 gone, and with it every counted figure; the travel page is a draft again and is
 built into nothing.
 
-Total for a first visit to the start page: **140,051 bytes** uncompressed —
+Total for a first visit to the start page: **140,242 bytes** uncompressed —
 markup, stylesheet, fonts and favicon — and less than that over the wire, where
 the server compresses. `bake.py --check` measures that figure against the built
 files on every run, so it cannot go stale unnoticed.
